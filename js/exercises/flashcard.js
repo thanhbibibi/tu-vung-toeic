@@ -79,8 +79,9 @@ export function mountFlashcard(host, word, { onRate, speech, autoSpeak = false }
     wrap.classList.toggle('is-flipped', v);
     front.setAttribute('aria-hidden', String(v));
     back.setAttribute('aria-hidden', String(!v));
+    front.inert = v;
+    back.inert = !v;
     no.disabled = yes.disabled = !v;
-    if (v && autoSpeak && canSpeak) speech.speak(word.word);
   }
   setFlipped(false);
   if (autoSpeak && canSpeak) speech.speak(word.word);
@@ -98,6 +99,7 @@ export function mountFlashcard(host, word, { onRate, speech, autoSpeak = false }
   yes.addEventListener('click', () => rate(true));
 
   function onKey(e) {
+    if (e.repeat) return;
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     const t = e.target;
     if (t && t.closest && t.closest('input, textarea, select, [contenteditable]')) return;

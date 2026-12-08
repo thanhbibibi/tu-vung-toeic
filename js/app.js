@@ -1,5 +1,6 @@
 import { loadDeck } from './data.js';
 import { loadProgress, saveProgress } from './storage.js';
+import { createSpeech } from './speech.js';
 import * as home from './screens/home.js';
 import * as study from './screens/study.js';
 
@@ -81,7 +82,7 @@ async function start() {
     },
     navigate,
     toast,
-    speech: { supported: false, speak() {}, voicesFor() { return []; } },
+    speech: createSpeech(() => ({ voice: ctx.progress.local.voice, rate: ctx.progress.local.rate })),
   };
   route();
   if (notice) toast(notice);
