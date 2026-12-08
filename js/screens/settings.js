@@ -1,6 +1,9 @@
 import { setLocal, setShared, resetProgress } from '../storage.js';
 import { nowStamp } from '../dates.js';
-import { buildExport, parseImport, mergeInto, shareOrDownload, formatDayVi } from '../transfer.js';
+import {
+  buildExport, parseImport, previewMerge, mergeInto, shareOrDownload, formatDayVi,
+  importConfirmText, importResetWarning, importResultText,
+} from '../transfer.js';
 
 const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
 
@@ -106,12 +109,13 @@ function transferSection(progress, ctx) {
         if (file.size > MAX_IMPORT_BYTES) { ctx.toast('File quá lớn (tối đa 5 MB).'); return; }
         const r = parseImport(await file.text());
         if (!r.ok) { ctx.toast(r.error); return; }
-        const when = r.exportedAt ? formatDayVi(r.exportedAt) : 'không rõ';
-        if (!confirm('File xuất ngày ' + when + ', có ' + r.wordCount + ' từ đã học.\n'
-          + 'Gộp vào tiến độ trên máy này? Tiến độ hiện có không mất: mỗi từ giữ lần học gần nhất.')) return;
-        const { changed } = mergeInto(progress, r.progress);
+        // Xem trước (chưa lưu gì): nếu file mang lần xóa tiến độ muộn hơn thì hỏi thêm lần nữa.
+        const warning = importResetWarning(previewMerge(progress, r.progress));
+        if (!confirm(importConfirmText(r))) return;
+        if (warning && !confirm(warning)) return;
+        const result = mergeInto(progress, r.progress);
         ctx.save();
-        ctx.toast(`Đã gộp xong: ${changed} từ được cập nhật.`);
+        ctx.toast(importResultText(result));
         ctx.navigate('#/settings');
       } catch (e) {
         ctx.toast('Không đọc được file.');

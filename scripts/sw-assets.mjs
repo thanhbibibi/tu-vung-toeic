@@ -24,8 +24,11 @@ export function assetHash(rootDir, assets) {
   return h.digest('hex');
 }
 
+// Bỏ qua file/thư mục ẩn (vd. .DS_Store của Finder): chúng không được đưa lên GitHub Pages
+// (.gitignore), nên nếu nằm trong ASSETS thì service worker cài lỗi (404).
 function walk(rootDir, rel, out, filter) {
   for (const e of readdirSync(join(rootDir, rel), { withFileTypes: true })) {
+    if (e.name.startsWith('.')) continue;
     const r = rel + '/' + e.name;
     if (e.isDirectory()) walk(rootDir, r, out, filter);
     else if (filter(e.name)) out.push('./' + r);

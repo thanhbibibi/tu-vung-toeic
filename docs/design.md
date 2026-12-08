@@ -134,7 +134,7 @@ Thư mục `server/` nằm trong repo công khai nhưng không chứa bí mật 
 
 **Quy tắc**
 - `id` của từ là duy nhất và **không bao giờ đổi**, vì tiến độ và đồng bộ gắn với `id`.
-- Số "Bộ N" tính theo thứ tự trong file. Tên hiển thị dạng `Bộ 3 · Ăn uống & nhà hàng (A2)`.
+- Số "Bộ N" tính theo thứ tự sau khi app xếp bộ theo mức (xem bên dưới); các bộ cùng mức giữ thứ tự trong file. Tên hiển thị dạng `Bộ 3 · Ăn uống & nhà hàng (A2)`.
 - `pos` lưu bằng mã tiếng Anh (`noun`, `verb`, `adjective`, `adverb`, `preposition`, `conjunction`, `pronoun`, `determiner`, `phrase`). App hiển thị tiếng Việt (danh từ, động từ…).
 - `example` phải chứa đúng nguyên dạng `word` (không phân biệt hoa thường, nguyên từ), vì dạng điền từ ở GĐ3 cần điều này. Khi tải dữ liệu, app in cảnh báo ra console cho từ vi phạm.
 - Phiên âm theo giọng Mỹ **(đề xuất)**. Mỗi từ chỉ xuất hiện một lần. Mỗi bộ khoảng 15 từ.

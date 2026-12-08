@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readAssets, readVersion, assetHash, listAppFiles } from '../scripts/sw-assets.mjs';
 
@@ -21,6 +23,21 @@ test('every app file is listed in ASSETS', () => {
   const assets = new Set(readAssets(swText));
   for (const f of listAppFiles(root)) assert.ok(assets.has(f), `ASSETS thiếu: ${f}`);
   assert.ok(assets.has('./data/words.json'));
+});
+
+test('listAppFiles ignores dotfiles and dot-folders (e.g. .DS_Store from Finder)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'tuvung-sw-'));
+  try {
+    for (const d of ['css', 'js/screens', 'js/.cache', 'data', 'icons']) mkdirSync(join(dir, d), { recursive: true });
+    for (const f of ['css/style.css', 'js/app.js', 'js/screens/home.js', 'js/.cache/x.js', 'data/words.json',
+      'data/.DS_Store', 'js/.DS_Store', 'icons/icon-192.png', 'icons/.icon.png']) writeFileSync(join(dir, f), '');
+    assert.deepEqual(listAppFiles(dir), [
+      './css/style.css', './data/words.json', './icons/icon-192.png', './index.html',
+      './js/app.js', './js/screens/home.js', './manifest.webmanifest',
+    ]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('VERSION matches the asset hash', () => {

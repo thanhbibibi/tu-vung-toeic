@@ -133,7 +133,6 @@ async function start() {
     speech: createSpeech(() => ({ voice: ctx.progress.local.voice, rate: ctx.progress.local.rate })),
   };
   route();
-  registerServiceWorker({ onUpdateReady: showUpdateBanner });
   const shown = blocked ? STORAGE_BLOCKED_NOTICE : notice;
   if (shown) { lastNotice = shown; toast(shown); }
   try { navigator.storage?.persist?.()?.catch?.(() => {}); } catch (e) { /* bỏ qua */ }
@@ -162,4 +161,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') refreshProgress();
 });
 window.addEventListener('pageshow', refreshProgress);
+// Đăng ký một lần, trước khi tải bộ từ: nếu words.json của một bản phát hành bị lỗi,
+// nút "Có bản mới" vẫn hiện để cập nhật (start() chạy lại khi bấm "Thử lại", nên không đặt trong đó).
+registerServiceWorker({ onUpdateReady: showUpdateBanner });
 start();

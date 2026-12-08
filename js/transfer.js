@@ -11,6 +11,9 @@ const ERR_NEWER = 'File được tạo bởi phiên bản app mới hơn. Hãy t
 
 const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isParseableDate = (v) => typeof v === 'string' && !Number.isNaN(Date.parse(v));
+// Mốc thời gian hiển thị được bằng formatDayVi: đọc được và bắt đầu bằng YYYY-MM-DD.
+const isStamp = (v) => isParseableDate(v) && DAY_RE.test(v.slice(0, 10));
+const instant = (v) => (isParseableDate(v) ? Date.parse(v) : -Infinity);
 
 export function exportFileName(now = new Date()) {
   return `tien-do-tuvung-${todayKey(now)}.json`;
@@ -90,22 +93,79 @@ export function parseImport(text) {
       days: cleanDays(src.days),
       shared,
     },
-    exportedAt: typeof data.exportedAt === 'string' ? data.exportedAt : null,
+    exportedAt: isStamp(data.exportedAt) ? data.exportedAt : null,
     wordCount: Object.keys(words).length,
     skipped,
   };
 }
 
+// Xem trước kết quả gộp, không đổi gì trên máy này (mergeProgress không sửa đầu vào).
+// added: từ mới với máy này; updated: từ đã có nhưng bản ghi đổi;
+// removed: từ của máy này bị bỏ vì lần "Xóa toàn bộ tiến độ" muộn hơn (thường do file mang tới);
+// blockedByLocalReset: số từ trong file bị bỏ vì máy này đã xóa tiến độ sau lần học các từ đó.
+export function previewMerge(mine, incoming) {
+  const merged = mergeProgress(mine, incoming);
+  const before = mine.words ?? {};
+  const after = merged.words;
+  let added = 0;
+  let updated = 0;
+  let removed = 0;
+  for (const id of Object.keys(after)) {
+    if (!Object.hasOwn(before, id)) added++;
+    else if (JSON.stringify(before[id]) !== JSON.stringify(after[id])) updated++;
+  }
+  for (const id of Object.keys(before)) {
+    if (!Object.hasOwn(after, id)) removed++;
+  }
+  let blockedByLocalReset = 0;
+  if (instant(mine.resetAt) > instant(incoming.resetAt)) {
+    for (const id of Object.keys(incoming.words ?? {})) {
+      if (!Object.hasOwn(after, id)) blockedByLocalReset++;
+    }
+  }
+  return { merged, resetAt: merged.resetAt, added, updated, removed, blockedByLocalReset };
+}
+
 // Gộp bản nhập vào target (giữ nguyên object target). changed = số từ khác đi.
 export function mergeInto(target, incoming) {
-  const merged = mergeProgress(target, incoming);
-  const ids = new Set([...Object.keys(target.words), ...Object.keys(merged.words)]);
-  let changed = 0;
-  for (const id of ids) {
-    if (JSON.stringify(target.words[id]) !== JSON.stringify(merged.words[id])) changed++;
-  }
+  const { merged, ...summary } = previewMerge(target, incoming);
   replaceContents(target, merged);
-  return { changed };
+  return { changed: summary.added + summary.updated + summary.removed, ...summary };
+}
+
+const dayPart = (stamp) => (isStamp(stamp) ? ` ngày ${formatDayVi(stamp)}` : '');
+
+// Hộp xác nhận đầu tiên khi nhập file.
+export function importConfirmText({ exportedAt, wordCount }) {
+  const head = exportedAt
+    ? `File xuất ngày ${formatDayVi(exportedAt)}, có ${wordCount} từ đã học.`
+    : `File có ${wordCount} từ đã học.`;
+  return `${head}\nGộp vào tiến độ trên máy này? Mỗi từ sẽ giữ lần học gần nhất.`;
+}
+
+// Hộp xác nhận thứ hai, chỉ khi gộp sẽ xóa từ trên máy này; null nếu không cần.
+export function importResetWarning({ removed, resetAt }) {
+  if (!removed) return null;
+  return `File này có lần "Xóa toàn bộ tiến độ"${dayPart(resetAt)}. `
+    + `Gộp vào sẽ xóa ${removed} từ bạn học trước lần xóa đó trên máy này, cùng số liệu các ngày trước đó. Vẫn gộp?`;
+}
+
+// Thông báo sau khi gộp, theo kết quả của mergeInto.
+export function importResultText({ added, updated, removed, blockedByLocalReset, resetAt }) {
+  const parts = [];
+  if (added) parts.push(`${added} từ mới`);
+  if (updated) parts.push(`${updated} từ cập nhật`);
+  if (removed) parts.push(`${removed} từ bị xóa theo lần xóa tiến độ`);
+  const localReset = `lần bạn xóa toàn bộ tiến độ${dayPart(resetAt)} trên máy này`;
+  if (!parts.length) {
+    return blockedByLocalReset
+      ? `Không có gì để gộp: ${blockedByLocalReset} từ trong file đều được học trước ${localReset}.`
+      : 'Không có gì mới để gộp: mọi từ trong file đã có trên máy này.';
+  }
+  const done = `Đã gộp: ${parts.join(', ')}.`;
+  return blockedByLocalReset
+    ? `${done} ${blockedByLocalReset} từ khác trong file được học trước ${localReset} nên không được gộp.`
+    : done;
 }
 
 export function needsBackupReminder(progress, today) {
@@ -127,9 +187,11 @@ export function formatDayVi(stampOrDay) {
 }
 
 // Chỉ chạy trên trình duyệt; chạm vào navigator/document khi được gọi.
+// Bảng chia sẻ chỉ dùng trên máy cảm ứng (iPhone/iPad); máy tính (kể cả Safari trên Mac) tải file xuống.
 export async function shareOrDownload({ filename, text }) {
   const file = new File([text], filename, { type: 'application/json' });
-  if (navigator.canShare?.({ files: [file] })) {
+  const touch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+  if (touch && navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title: 'Tiến độ Từ vựng TOEIC' });
       return 'shared';
@@ -144,6 +206,7 @@ export async function shareOrDownload({ filename, text }) {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  // iOS hỏi "Tải xuống?" trước khi tải: giữ URL đủ lâu để lần chạm sau vẫn tải được.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
   return 'downloaded';
 }

@@ -4,10 +4,10 @@
 
 ## 1. Chạy trên máy Mac
 
-Mở ứng dụng Terminal. Gõ `python3 -m http.server 8000 --directory ` (có một dấu cách ở cuối), kéo thư mục dự án từ Finder thả vào cửa sổ Terminal để điền đường dẫn, rồi bấm Enter. Lệnh hoàn chỉnh trông như sau (thay phần trong ngoặc kép bằng đường dẫn thật tới thư mục dự án của bạn):
+Mở ứng dụng Terminal. Gõ `python3 -m http.server 8000 --directory ` (có một dấu cách ở cuối), chưa bấm Enter. Kéo thư mục dự án từ Finder thả vào cửa sổ Terminal: Terminal tự điền đường dẫn (nếu tên thư mục có dấu cách, Terminal tự thêm dấu `\` trước dấu cách, cứ để nguyên). **Không thêm dấu ngoặc kép.** Rồi bấm Enter. Lệnh hoàn chỉnh trông giống như sau, với đường dẫn của bạn:
 
 ```bash
-python3 -m http.server 8000 --directory "đường/dẫn/tới/thư-mục-dự-án"
+python3 -m http.server 8000 --directory /Users/ten-ban/Documents/tu-vung-toeic
 ```
 
 Phần `--directory` là bắt buộc: nó chỉ chia sẻ đúng thư mục dự án. Nếu chạy lệnh này từ thư mục cá nhân của bạn, mọi file cá nhân sẽ bị chia sẻ cho cả mạng Wi-Fi.
@@ -20,6 +20,8 @@ http://localhost:8000
 
 Muốn tắt, quay lại Terminal và bấm `Ctrl+C`.
 
+Lưu ý: sau khi đã mở ứng dụng ở `http://localhost:8000`, trình duyệt giữ bản offline (service worker) của ứng dụng cho địa chỉ đó. Nếu sau này bạn chạy một dự án khác cũng ở cổng 8000, trình duyệt có thể vẫn hiện ứng dụng này: hãy chạy dự án kia ở cổng khác (ví dụ `8001`), hoặc xóa dữ liệu trang web của `localhost:8000` (việc này cũng xóa tiến độ học lưu ở địa chỉ đó, nên xuất tiến độ trước).
+
 ## 2. Mở trên iPhone qua cùng Wi-Fi
 
 1. Mac và iPhone phải dùng **cùng một mạng Wi-Fi**.
@@ -29,12 +31,7 @@ Muốn tắt, quay lại Terminal và bấm `Ctrl+C`.
 scutil --get LocalHostName
 ```
 
-3. Chạy server như ở mục 1 (nhớ giữ `--directory` trỏ đúng thư mục dự án):
-
-```bash
-python3 -m http.server 8000 --directory "đường/dẫn/tới/thư-mục-dự-án"
-```
-
+3. Chạy server đúng như ở mục 1: gõ `python3 -m http.server 8000 --directory ` (có một dấu cách ở cuối), kéo thư mục dự án thả vào Terminal (không thêm dấu ngoặc kép), rồi bấm Enter.
 4. Nếu macOS hiện hộp thoại hỏi về tường lửa (firewall), bấm **Cho phép** (Allow).
 5. Trên iPhone, mở Safari và vào địa chỉ sau, thay `<tên>` bằng tên máy vừa lấy ở bước 2 (bỏ cả hai dấu `<` `>`). Lệnh `scutil` chỉ in tên, không có `.local`, nên bạn tự thêm `.local` như dưới đây. Ví dụ tên máy là `may-cua-ban` thì địa chỉ là `http://may-cua-ban.local:8000`:
 
@@ -73,7 +70,8 @@ Vào **Cài đặt** rồi tìm phần **Xuất / Nhập**. Nên xuất tiến �
 
 1. Chọn file tiến độ đã xuất.
 2. Kiểm tra ngày và số từ hiển thị.
-3. Xác nhận. Việc nhập sẽ gộp vào tiến độ hiện có và không bao giờ xóa tiến độ mới hơn.
+3. Xác nhận. Việc nhập gộp file vào tiến độ hiện có: mỗi từ giữ lần học gần nhất. Riêng khi file có một lần **Xóa toàn bộ tiến độ** mới hơn (ví dụ bạn đã xóa tiến độ trên máy kia), các từ học trước lần xóa đó trên máy này sẽ bị xóa theo. Khi đó ứng dụng hỏi lại lần nữa và nói rõ số từ sẽ bị xóa; bấm **Hủy** thì tiến độ không thay đổi.
+4. Sau khi gộp, ứng dụng báo số từ mới, số từ được cập nhật và số từ bị xóa (nếu có).
 
 Lưu ý:
 
