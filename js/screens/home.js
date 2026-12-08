@@ -1,6 +1,7 @@
 import { setLabel } from '../data.js';
 import { computeStats } from '../srs.js';
 import { todayKey } from '../dates.js';
+import { needsBackupReminder } from '../transfer.js';
 
 function el(tag, cls, text) {
   const n = document.createElement(tag);
@@ -65,6 +66,12 @@ export function render(root, ctx) {
     list.append(li);
   }
 
-  screen.append(top, stats, go, title, list);
+  screen.append(top, stats, go);
+  if (needsBackupReminder(progress, todayKey())) {
+    const rem = el('a', 'backup-reminder', 'Đã hơn 7 ngày chưa sao lưu tiến độ. Chạm để xuất file.');
+    rem.href = '#/settings';
+    screen.append(rem);
+  }
+  screen.append(title, list);
   root.replaceChildren(screen);
 }

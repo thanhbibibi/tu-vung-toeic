@@ -1,4 +1,8 @@
 import { setLocal, setShared, resetProgress } from '../storage.js';
+import { nowStamp } from '../dates.js';
+import { buildExport, parseImport, mergeInto, shareOrDownload, formatDayVi } from '../transfer.js';
+
+const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
 
 const THEME_COLORS = { light: '#eef1f7', dark: '#0e1320' };
 const SAMPLE = "Let's schedule a meeting for next week.";
@@ -51,6 +55,80 @@ function disabledSection(title) {
   const s = el('section', 'card settings-section is-disabled');
   s.append(el('h2', null, title), el('p', 'setting-note', 'Có ở giai đoạn sau'));
   s.setAttribute('aria-disabled', 'true');
+  return s;
+}
+
+function exportNote(progress) {
+  const at = progress.local.lastExportAt;
+  return at ? 'Lần xuất gần nhất: ' + formatDayVi(at) : 'Chưa xuất lần nào.';
+}
+
+function transferSection(progress, ctx) {
+  const s = el('section', 'card settings-section');
+  const note = el('p', 'setting-note', exportNote(progress));
+
+  const exportBtn = el('button', 'btn', 'Xuất file tiến độ');
+  exportBtn.type = 'button';
+  exportBtn.addEventListener('click', () => {
+    if (exportBtn.disabled) return;
+    exportBtn.disabled = true;
+    // Gọi ngay trong lượt chạm, không await trước, để iOS vẫn tính là thao tác người dùng.
+    let pending;
+    try { pending = shareOrDownload(buildExport(progress)); } catch (e) { pending = Promise.reject(e); }
+    pending.then((r) => {
+      if (r === 'cancelled') return;
+      setLocal(progress, { lastExportAt: nowStamp() });
+      ctx.save();
+      ctx.toast(r === 'shared' ? 'Đã tạo file tiến độ.' : 'Đã tải file tiến độ xuống.');
+      note.textContent = exportNote(progress);
+    }).catch(() => {
+      ctx.toast('Không xuất được file. Hãy thử lại.');
+    }).finally(() => { exportBtn.disabled = false; });
+  });
+
+  const importBtn = el('button', 'btn', 'Nhập file tiến độ');
+  importBtn.type = 'button';
+  importBtn.addEventListener('click', () => {
+    if (importBtn.disabled) return;
+    // Input nằm ngoài màn hình: khi quay lại từ bộ chọn file, màn hình có thể đã được vẽ lại.
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json,application/json';
+    input.hidden = true;
+    document.body.append(input);
+    input.addEventListener('change', async () => {
+      const file = input.files && input.files[0];
+      input.value = '';
+      input.remove();
+      if (!file) return;
+      importBtn.disabled = true;
+      try {
+        if (file.size > MAX_IMPORT_BYTES) { ctx.toast('File quá lớn (tối đa 5 MB).'); return; }
+        const r = parseImport(await file.text());
+        if (!r.ok) { ctx.toast(r.error); return; }
+        const when = r.exportedAt ? formatDayVi(r.exportedAt) : 'không rõ';
+        if (!confirm('File xuất ngày ' + when + ', có ' + r.wordCount + ' từ đã học.\n'
+          + 'Gộp vào tiến độ trên máy này? Tiến độ hiện có không mất: mỗi từ giữ lần học gần nhất.')) return;
+        const { changed } = mergeInto(progress, r.progress);
+        ctx.save();
+        ctx.toast(`Đã gộp xong: ${changed} từ được cập nhật.`);
+        ctx.navigate('#/settings');
+      } catch (e) {
+        ctx.toast('Không đọc được file.');
+      } finally {
+        importBtn.disabled = false;
+      }
+    }, { once: true });
+    input.click();
+  });
+
+  s.append(
+    el('h2', null, 'Xuất / Nhập'),
+    note,
+    exportBtn,
+    importBtn,
+    el('p', 'setting-note', 'App cài trên màn hình chính lưu tiến độ riêng, tách khỏi tab Safari. Dùng Xuất/Nhập để chuyển tiến độ giữa hai nơi.'),
+  );
   return s;
 }
 
@@ -139,6 +217,6 @@ export function render(root, ctx) {
   });
   danger.append(el('h2', null, 'Dữ liệu'), reset);
 
-  screen.append(top, display, sound, study, disabledSection('Đồng bộ'), disabledSection('Xuất / Nhập'), danger);
+  screen.append(top, display, sound, study, disabledSection('Đồng bộ'), transferSection(progress, ctx), danger);
   root.replaceChildren(screen);
 }

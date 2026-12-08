@@ -136,6 +136,13 @@ h1, h2, p { margin: 0; }
 .mode-item:disabled { opacity: .5; cursor: not-allowed; }
 .mode-note { font-size: .875rem; font-weight: 500; color: var(--ink-soft); }
 
+/* Nhắc sao lưu */
+.backup-reminder {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 44px; padding: 4px 8px; margin-top: -8px;
+  color: var(--ink-soft); font-size: .875rem; text-decoration: underline;
+}
+
 /* Cài đặt */
 .settings-section { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
 .settings-section h2 { font-size: 1.0625rem; font-weight: 700; }
