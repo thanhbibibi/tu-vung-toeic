@@ -1,0 +1,191 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { POS_VI, validateDeck, setLabel, loadDeck } from '../js/data.js';
+
+const word = (id, w, extra = {}) => ({
+  id, word: w, ipa: '/x/', pos: 'noun', meaning: 'nghĩa',
+  example: `This is a ${w} here.`, exampleVi: 'Câu dịch.', ...extra,
+});
+
+const smallDeck = () => ({
+  version: 1,
+  sets: [
+    { id: 's1', name: 'Văn phòng & công việc', level: 'A2', words: [word('s1-desk', 'desk'), word('s1-pen', 'pen')] },
+    { id: 's2', name: 'Họp & giao tiếp', level: 'A2', words: [word('s2-call', 'call')] },
+  ],
+});
+
+const oneWordDeck = (w) => ({ sets: [{ id: 's', name: 'Bộ', level: 'A2', words: [w] }] });
+
+test('POS_VI maps English codes to Vietnamese labels', () => {
+  assert.deepEqual(POS_VI, {
+    noun: 'danh từ', verb: 'động từ', adjective: 'tính từ', adverb: 'trạng từ',
+    preposition: 'giới từ', conjunction: 'liên từ', pronoun: 'đại từ',
+    determiner: 'từ hạn định', phrase: 'cụm từ',
+  });
+});
+
+test('valid small deck: no warnings, numbered sets, ordered ids, byId with setId', () => {
+  const { deck, warnings } = validateDeck(smallDeck());
+  assert.deepEqual(warnings, []);
+  assert.deepEqual(deck.sets.map((s) => s.number), [1, 2]);
+  assert.deepEqual(deck.sets.map((s) => [s.id, s.name, s.level]), [
+    ['s1', 'Văn phòng & công việc', 'A2'], ['s2', 'Họp & giao tiếp', 'A2'],
+  ]);
+  assert.deepEqual(deck.wordIds, ['s1-desk', 's1-pen', 's2-call']);
+  assert.ok(deck.byId instanceof Map);
+  assert.equal(deck.byId.size, 3);
+  const pen = deck.byId.get('s1-pen');
+  assert.equal(pen.setId, 's1');
+  assert.equal(pen.word, 'pen');
+  assert.equal(pen.meaning, 'nghĩa');
+  assert.equal(deck.byId.get('s2-call').setId, 's2');
+  assert.deepEqual(deck.sets[0].words.map((w) => w.id), ['s1-desk', 's1-pen']);
+});
+
+test('validateDeck does not mutate its input', () => {
+  const raw = smallDeck();
+  const before = structuredClone(raw);
+  validateDeck(raw);
+  assert.deepEqual(raw, before);
+});
+
+test('example must contain the word as a whole word', () => {
+  const { deck, warnings } = validateDeck(oneWordDeck(word('s-meeting', 'meeting', { example: 'Two meetings today.' })));
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /s-meeting/);
+  assert.deepEqual(deck.wordIds, ['s-meeting'], 'word with this warning is kept');
+});
+
+test('whole-word match is case-insensitive', () => {
+  const { warnings } = validateDeck(oneWordDeck(word('s-meeting', 'meeting', { example: 'Meeting at noon.' })));
+  assert.deepEqual(warnings, []);
+});
+
+test('special characters in word are escaped (a.m.)', () => {
+  const ok = validateDeck(oneWordDeck(word('s-a.m.', 'a.m.', { example: 'at 10 a.m. sharp' })));
+  assert.deepEqual(ok.warnings, []);
+  const bad = validateDeck(oneWordDeck(word('s-a.m.', 'a.m.', { example: 'at 10 aXmX sharp' })));
+  assert.equal(bad.warnings.length, 1);
+});
+
+test('word glued to a letter on either side is not a whole word', () => {
+  for (const example of ['at 10 pa.m. sharp', 'A.m.x is not it.', 'remeeting soon', 'meeting2 soon']) {
+    const w = example.includes('.m.') ? word('s-a.m.', 'a.m.', { example }) : word('s-meeting', 'meeting', { example });
+    assert.equal(validateDeck(oneWordDeck(w)).warnings.length, 1, example);
+  }
+});
+
+test('duplicate id: warning, first occurrence kept, later one dropped', () => {
+  const raw = smallDeck();
+  raw.sets[1].words.push(word('s1-desk', 'table'));
+  const { deck, warnings } = validateDeck(raw);
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /s1-desk/);
+  assert.deepEqual(deck.wordIds, ['s1-desk', 's1-pen', 's2-call']);
+  assert.equal(deck.byId.get('s1-desk').word, 'desk');
+  assert.equal(deck.byId.get('s1-desk').setId, 's1');
+  assert.deepEqual(deck.sets[1].words.map((w) => w.id), ['s2-call']);
+});
+
+test('missing required field: warning, word kept', () => {
+  const w = word('s-desk', 'desk');
+  delete w.exampleVi;
+  const { deck, warnings } = validateDeck(oneWordDeck(w));
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /exampleVi/);
+  assert.deepEqual(deck.wordIds, ['s-desk']);
+});
+
+test('empty string counts as missing', () => {
+  const { warnings } = validateDeck(oneWordDeck(word('s-desk', 'desk', { meaning: '  ' })));
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /meaning/);
+});
+
+test('unknown pos: warning, word kept', () => {
+  const { deck, warnings } = validateDeck(oneWordDeck(word('s-desk', 'desk', { pos: 'danh từ' })));
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /pos/);
+  assert.deepEqual(deck.wordIds, ['s-desk']);
+});
+
+test('word without a usable id is dropped with a warning', () => {
+  const w = word('x', 'desk');
+  delete w.id;
+  const raw = oneWordDeck(w);
+  raw.sets[0].words.push(word('s-pen', 'pen'));
+  const { deck, warnings } = validateDeck(raw);
+  assert.equal(warnings.length, 1);
+  assert.deepEqual(deck.wordIds, ['s-pen']);
+});
+
+test('malformed input does not throw', () => {
+  for (const raw of [null, 42, {}, { sets: 'x' }, { sets: [null, { id: 's', name: 'B', level: 'A2' }] }]) {
+    const { deck, warnings } = validateDeck(raw);
+    assert.ok(warnings.length > 0, JSON.stringify(raw));
+    assert.deepEqual(deck.wordIds, []);
+  }
+});
+
+test('setLabel', () => {
+  assert.equal(setLabel({ number: 1, name: 'Văn phòng & công việc', level: 'A2' }), 'Bộ 1 · Văn phòng & công việc (A2)');
+});
+
+test('loadDeck fetches, validates and warns once per warning', async (t) => {
+  const raw = smallDeck();
+  raw.sets[0].words[0].example = 'No match.';
+  raw.sets[0].words[1].pos = 'xyz';
+  const urls = [];
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    urls.push(url);
+    return new Response(JSON.stringify(raw), { status: 200 });
+  });
+  const warn = t.mock.method(console, 'warn', () => {});
+  const deck = await loadDeck();
+  assert.deepEqual(urls, ['./data/words.json']);
+  assert.deepEqual(deck.wordIds, ['s1-desk', 's1-pen', 's2-call']);
+  assert.equal(warn.mock.callCount(), 2);
+});
+
+test('loadDeck uses the given url', async (t) => {
+  const urls = [];
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    urls.push(url);
+    return new Response(JSON.stringify(smallDeck()), { status: 200 });
+  });
+  await loadDeck('./other.json');
+  assert.deepEqual(urls, ['./other.json']);
+});
+
+test('loadDeck rejects with a Vietnamese error when fetch fails', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => { throw new TypeError('Failed to fetch'); });
+  await assert.rejects(loadDeck(), (err) => err instanceof Error && /dữ liệu từ vựng/i.test(err.message));
+});
+
+test('loadDeck rejects on non-OK status', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => new Response('Not found', { status: 404 }));
+  await assert.rejects(loadDeck(), (err) => err instanceof Error && /dữ liệu từ vựng/i.test(err.message) && /404/.test(err.message));
+});
+
+test('loadDeck rejects when the file is not valid JSON', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => new Response('{hỏng', { status: 200 }));
+  await assert.rejects(loadDeck(), (err) => err instanceof Error && /dữ liệu từ vựng/i.test(err.message));
+});
+
+test('real data/words.json: 0 warnings, 2 sets of 15, unique words, id format', () => {
+  const raw = JSON.parse(readFileSync(new URL('../data/words.json', import.meta.url), 'utf8'));
+  const { deck, warnings } = validateDeck(raw);
+  assert.deepEqual(warnings, []);
+  assert.deepEqual(deck.sets.map((s) => s.id), ['a2-office', 'a2-meeting']);
+  for (const set of deck.sets) assert.equal(set.words.length, 15, set.id);
+  const all = deck.sets.flatMap((s) => s.words);
+  const lower = all.map((w) => w.word.toLowerCase());
+  assert.equal(new Set(lower).size, lower.length, 'duplicate word');
+  for (const set of deck.sets) {
+    for (const w of set.words) {
+      assert.equal(w.id, `${set.id}-${w.word.toLowerCase().replace(/\s+/g, '-')}`);
+    }
+  }
+});

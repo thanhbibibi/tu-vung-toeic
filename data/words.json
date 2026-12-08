@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "sets": [
+    {
+      "id": "a2-office",
+      "name": "Văn phòng & công việc",
+      "level": "A2",
+      "words": [
+        {
+          "id": "a2-office-colleague",
+          "word": "colleague",
+          "ipa": "/ˈkɑːliːɡ/",
+          "pos": "noun",
+          "meaning": "đồng nghiệp",
+          "example": "My colleague helped me finish the sales report on time.",
+          "exampleVi": "Đồng nghiệp đã giúp tôi làm xong báo cáo doanh số đúng hạn."
+        },
+        {
+          "id": "a2-office-employee",
+          "word": "employee",
+          "ipa": "/ɪmˈplɔɪiː/",
+          "pos": "noun",
+          "meaning": "nhân viên",
+          "example": "Every employee must wear an ID badge inside the building.",
+          "exampleVi": "Mọi nhân viên đều phải đeo thẻ khi ở trong tòa nhà."
+        },
+        {
+          "id": "a2-office-manager",
+          "word": "manager",
+          "ipa": "/ˈmænɪdʒər/",
+          "pos": "noun",
+          "meaning": "người quản lý",
+          "example": "Please ask your manager before you leave work early.",
+          "exampleVi": "Bạn hãy xin phép quản lý trước khi về sớm."
+        },
+        {
+          "id": "a2-office-department",
+          "word": "department",
+          "ipa": "/dɪˈpɑːrtmənt/",
+          "pos": "noun",
+          "meaning": "phòng, ban (trong công ty)",
+          "example": "She works in the marketing department on the third floor.",
+          "exampleVi": "Cô ấy làm ở phòng marketing trên tầng ba."
+        },
+        {
+          "id": "a2-office-salary",
+          "word": "salary",
+          "ipa": "/ˈsæləri/",
+          "pos": "noun",
+          "meaning": "tiền lương",
+          "example": "This job offers a good salary and four weeks of vacation.",
+          "exampleVi": "Công việc này có mức lương tốt và bốn tuần nghỉ phép."
+        },
+        {
+          "id": "a2-office-schedule",
+          "word": "schedule",
+          "ipa": "/ˈskedʒuːl/",
+          "pos": "noun",
+          "meaning": "lịch làm việc, lịch trình",
+          "example": "I'll check my schedule and call you back this afternoon.",
+          "exampleVi": "Để tôi xem lịch làm việc rồi chiều nay gọi lại cho bạn."
+        },
+        {
+          "id": "a2-office-task",
+          "word": "task",
+          "ipa": "/tæsk/",
+          "pos": "noun",
+          "meaning": "nhiệm vụ, việc cần làm",
+          "example": "My first task every morning is to answer customer emails.",
+          "exampleVi": "Việc đầu tiên tôi làm mỗi sáng là trả lời email của khách hàng."
+        },
+        {
+          "id": "a2-office-document",
+          "word": "document",
+          "ipa": "/ˈdɑːkjumənt/",
+          "pos": "noun",
+          "meaning": "tài liệu, văn bản",
+          "example": "Please sign this document and send it back by Friday.",
+          "exampleVi": "Bạn vui lòng ký tài liệu này và gửi lại chậm nhất vào thứ Sáu."
+        },
+        {
+          "id": "a2-office-printer",
+          "word": "printer",
+          "ipa": "/ˈprɪntər/",
+          "pos": "noun",
+          "meaning": "máy in",
+          "example": "The printer on the second floor is out of paper again.",
+          "exampleVi": "Máy in ở tầng hai lại hết giấy rồi."
+        },
+        {
+          "id": "a2-office-equipment",
+          "word": "equipment",
+          "ipa": "/ɪˈkwɪpmənt/",
+          "pos": "noun",
+          "meaning": "thiết bị",
+          "example": "The new office equipment will arrive on Monday morning.",
+          "exampleVi": "Thiết bị văn phòng mới sẽ được giao vào sáng thứ Hai."
+        },
+        {
+          "id": "a2-office-experience",
+          "word": "experience",
+          "ipa": "/ɪkˈspɪriəns/",
+          "pos": "noun",
+          "meaning": "kinh nghiệm",
+          "example": "Applicants need at least two years of experience in sales.",
+          "exampleVi": "Ứng viên cần có ít nhất hai năm kinh nghiệm bán hàng."
+        },
+        {
+          "id": "a2-office-apply",
+          "word": "apply",
+          "ipa": "/əˈplaɪ/",
+          "pos": "verb",
+          "meaning": "nộp đơn, ứng tuyển",
+          "example": "You can apply for this position on our website.",
+          "exampleVi": "Bạn có thể ứng tuyển vị trí này trên trang web của chúng tôi."
+        },
+        {
+          "id": "a2-office-earn",
+          "word": "earn",
+          "ipa": "/ɜːrn/",
+          "pos": "verb",
+          "meaning": "kiếm (tiền)",
+          "example": "Sales staff can earn extra money by working on weekends.",
+          "exampleVi": "Nhân viên bán hàng có thể kiếm thêm tiền nếu làm vào cuối tuần."
+        },
+        {
+          "id": "a2-office-organize",
+          "word": "organize",
+          "ipa": "/ˈɔːrɡənaɪz/",
+          "pos": "verb",
+          "meaning": "tổ chức",
+          "example": "Can you organize a team lunch for Friday?",
+          "exampleVi": "Bạn tổ chức giúp một bữa trưa cho cả nhóm vào thứ Sáu được không?"
+        },
+        {
+          "id": "a2-office-professional",
+          "word": "professional",
+          "ipa": "/prəˈfeʃənl/",
+          "pos": "adjective",
+          "meaning": "chuyên nghiệp",
+          "example": "Please keep your emails to customers short and professional.",
+          "exampleVi": "Khi viết email cho khách hàng, bạn nên viết ngắn gọn và chuyên nghiệp."
+        }
+      ]
+    },
+    {
+      "id": "a2-meeting",
+      "name": "Họp & giao tiếp",
+      "level": "A2",
+      "words": [
+        {
+          "id": "a2-meeting-attend",
+          "word": "attend",
+          "ipa": "/əˈtend/",
+          "pos": "verb",
+          "meaning": "tham dự",
+          "example": "Will you attend the team meeting on Thursday morning?",
+          "exampleVi": "Bạn có dự buổi họp nhóm sáng thứ Năm không?"
+        },
+        {
+          "id": "a2-meeting-conference",
+          "word": "conference",
+          "ipa": "/ˈkɑːnfərəns/",
+          "pos": "noun",
+          "meaning": "hội nghị, hội thảo",
+          "example": "This year's sales conference will be held in Da Nang.",
+          "exampleVi": "Hội nghị kinh doanh năm nay sẽ được tổ chức tại Đà Nẵng."
+        },
+        {
+          "id": "a2-meeting-discussion",
+          "word": "discussion",
+          "ipa": "/dɪˈskʌʃn/",
+          "pos": "noun",
+          "meaning": "cuộc thảo luận",
+          "example": "After a long discussion, we agreed on a new budget.",
+          "exampleVi": "Sau một hồi thảo luận, chúng tôi đã thống nhất được ngân sách mới."
+        },
+        {
+          "id": "a2-meeting-arrange",
+          "word": "arrange",
+          "ipa": "/əˈreɪndʒ/",
+          "pos": "verb",
+          "meaning": "sắp xếp, thu xếp",
+          "example": "Could you arrange a meeting with the client next week?",
+          "exampleVi": "Bạn sắp xếp giúp tôi một buổi gặp khách hàng vào tuần sau được không?"
+        },
+        {
+          "id": "a2-meeting-suggest",
+          "word": "suggest",
+          "ipa": "/səɡˈdʒest/",
+          "pos": "verb",
+          "meaning": "đề xuất, gợi ý",
+          "example": "I suggest we move the meeting to Friday afternoon.",
+          "exampleVi": "Tôi đề nghị chúng ta dời cuộc họp sang chiều thứ Sáu."
+        },
+        {
+          "id": "a2-meeting-available",
+          "word": "available",
+          "ipa": "/əˈveɪləbl/",
+          "pos": "adjective",
+          "meaning": "rảnh, có thời gian",
+          "example": "Are you available for a quick call this afternoon?",
+          "exampleVi": "Chiều nay bạn có rảnh để nói chuyện điện thoại một lát không?"
+        },
+        {
+          "id": "a2-meeting-communicate",
+          "word": "communicate",
+          "ipa": "/kəˈmjuːnɪkeɪt/",
+          "pos": "verb",
+          "meaning": "giao tiếp, trao đổi",
+          "example": "Our team uses email and chat apps to communicate with each other.",
+          "exampleVi": "Nhóm chúng tôi trao đổi với nhau qua email và ứng dụng nhắn tin."
+        },
+        {
+          "id": "a2-meeting-reply",
+          "word": "reply",
+          "ipa": "/rɪˈplaɪ/",
+          "pos": "verb",
+          "meaning": "trả lời, hồi âm",
+          "example": "Please reply to this email before the end of the day.",
+          "exampleVi": "Bạn vui lòng trả lời email này trong hôm nay."
+        },
+        {
+          "id": "a2-meeting-request",
+          "word": "request",
+          "ipa": "/rɪˈkwest/",
+          "pos": "noun",
+          "meaning": "yêu cầu, lời đề nghị",
+          "example": "Your request for a day off has been approved.",
+          "exampleVi": "Đơn xin nghỉ một ngày của bạn đã được duyệt."
+        },
+        {
+          "id": "a2-meeting-mention",
+          "word": "mention",
+          "ipa": "/ˈmenʃn/",
+          "pos": "verb",
+          "meaning": "nhắc đến, đề cập",
+          "example": "Did the manager mention the date of the next meeting?",
+          "exampleVi": "Quản lý có nhắc đến ngày họp lần tới không?"
+        },
+        {
+          "id": "a2-meeting-comment",
+          "word": "comment",
+          "ipa": "/ˈkɑːment/",
+          "pos": "noun",
+          "meaning": "ý kiến, nhận xét",
+          "example": "Does anyone have a comment or question before we finish?",
+          "exampleVi": "Trước khi kết thúc, mọi người có ý kiến hay câu hỏi gì không?"
+        },
+        {
+          "id": "a2-meeting-disagree",
+          "word": "disagree",
+          "ipa": "/ˌdɪsəˈɡriː/",
+          "pos": "verb",
+          "meaning": "không đồng ý",
+          "example": "Some team members disagree with the new plan.",
+          "exampleVi": "Một vài thành viên trong nhóm không đồng ý với kế hoạch mới."
+        },
+        {
+          "id": "a2-meeting-decision",
+          "word": "decision",
+          "ipa": "/dɪˈsɪʒn/",
+          "pos": "noun",
+          "meaning": "quyết định",
+          "example": "The director will make a final decision next week.",
+          "exampleVi": "Giám đốc sẽ đưa ra quyết định cuối cùng vào tuần sau."
+        },
+        {
+          "id": "a2-meeting-invitation",
+          "word": "invitation",
+          "ipa": "/ˌɪnvɪˈteɪʃn/",
+          "pos": "noun",
+          "meaning": "lời mời, thư mời",
+          "example": "Thank you for your invitation to the product launch.",
+          "exampleVi": "Cảm ơn bạn đã mời tôi dự buổi ra mắt sản phẩm."
+        },
+        {
+          "id": "a2-meeting-speaker",
+          "word": "speaker",
+          "ipa": "/ˈspiːkər/",
+          "pos": "noun",
+          "meaning": "diễn giả, người phát biểu",
+          "example": "The guest speaker will talk about online marketing.",
+          "exampleVi": "Diễn giả khách mời sẽ nói về tiếp thị trực tuyến."
+        }
+      ]
+    }
+  ]
+}
