@@ -68,7 +68,7 @@ Bạn là sinh viên năm 4, TOEIC 550, vốn từ còn mỏng, đang theo lộ 
 | GĐ | Nội dung | Bạn thử bằng cách |
 |---|---|---|
 | **1** | Khung app, màn hình chính, "Học hôm nay" với dạng lật thẻ, Leitner, Luyện tập (lật thẻ), Cài đặt, nút loa, chế độ tối, **2 bộ đầu (30 từ)**. Dữ liệu tiến độ đã sẵn sàng để gộp (5.6) | Chạy trên máy Mac; mở thử trên iPhone qua Wi-Fi nhà |
-| **2** | PWA (học offline, cài lên màn hình chính), xuất/nhập file kiểu **gộp**, cài đặt **Trình độ bắt đầu**, **đẩy lên GitHub Pages** (hỏi bạn trước), soạn **240 từ** đầu; sau đó các đợt nội dung đưa tổng lên **~1.080 từ (A1–B2)** | Cài lên iPhone thật, học ngoài đường |
+| **2** | PWA (học offline, cài lên màn hình chính), xuất/nhập file kiểu **gộp**, cài đặt **Trình độ bắt đầu**, **đẩy lên GitHub Pages** (hỏi bạn trước), soạn **360 từ** đầu (vòng 1 của A1, A2, B1); sau đó các đợt nội dung đưa tổng lên **~1.080 từ (A1–B2)** | Cài lên iPhone thật, học ngoài đường |
 | **3** | Trắc nghiệm 2 chiều, điền từ, nghe và gõ | Trên iPhone |
 | **4** | **Đồng bộ qua máy Mac**: máy chủ Node, tự chạy khi đăng nhập, Tailscale, phần đồng bộ trong app | Học trên iPhone ban ngày, tối mở máy Mac thấy tiến độ đã khớp |
 
@@ -148,7 +148,7 @@ Thư mục `server/` nằm trong repo công khai nhưng không chứa bí mật 
 - **App xếp bộ theo mức** (A1 → A2 → B1 → B2). Các bộ cùng mức giữ thứ tự trong file, và "Bộ N" đánh số theo thứ tự đã xếp. Nhờ vậy bộ bạn tự thêm vào cuối file vẫn đứng đúng chỗ theo mức.
 - **Soạn theo đợt:**
   - GĐ1 soạn `a2-office` và `a2-meeting`.
-  - GĐ2 soạn vòng 1 của A2 và B1 (đủ 240 từ đầu).
+  - GĐ2 soạn vòng 1 của A1, A2 và B1 (360 từ đầu), để bạn học được từ A1 ngay khi cài app.
   - Phần còn lại soạn thành các đợt nội dung sau GĐ2, mỗi đợt một vòng (120 từ) và có rà soát riêng. App trên iPhone nhận từ mới qua thông báo "Có bản mới".
 - Bạn nên xem lướt phiên âm, nghĩa và câu ví dụ.
 
@@ -171,7 +171,7 @@ Thư mục `server/` nằm trong repo công khai nhưng không chứa bí mật 
 
 1. Hàng đợi: các từ đến hạn trước (từ có hạn sớm hơn đứng trước; cùng hạn thì hộp thấp hơn đứng trước), sau đó tới từ mới.
 2. Số từ mới = `số từ mới/ngày` (mặc định 10, chỉnh được 5–20) trừ số từ mới đã học hôm nay **trên mọi máy** (tính theo dữ liệu đã đồng bộ). Từ mới lấy theo thứ tự bộ đã xếp (5.3).
-   - **Trình độ bắt đầu (bạn chốt):** từ mới chỉ lấy từ các bộ có mức bằng hoặc cao hơn trình độ này. Cài đặt dùng chung cho mọi máy, gồm A1/A2/B1/B2, mặc định **A2**.
+   - **Trình độ bắt đầu (bạn chốt):** từ mới chỉ lấy từ các bộ có mức bằng hoặc cao hơn trình độ này. Cài đặt dùng chung cho mọi máy, gồm A1/A2/B1/B2, mặc định **A1** (bạn muốn học lại từ đầu cho chắc).
    - Từ đã học vẫn được ôn đúng lịch, kể cả khi thấp hơn trình độ bắt đầu.
    - Các bộ thấp hơn vẫn luyện tập được trong "Luyện tập".
 3. Lưu sau **mỗi** câu trả lời. Thoát giữa chừng không mất gì.
@@ -204,7 +204,7 @@ Khóa: `tuvung.v1`
   "days": {
     "2026-12-08": { "d-7f3a91": { "reviewed": 12, "new": 10 } }
   },
-  "shared": { "newPerDay": 10, "startLevel": "A2", "updatedAt": "2026-12-01T09:00:00.000+07:00" },
+  "shared": { "newPerDay": 10, "startLevel": "A1", "updatedAt": "2026-12-01T09:00:00.000+07:00" },
   "local": {
     "theme": "auto", "voice": "en-US", "rate": 0.9, "autoSpeak": false,
     "syncUrl": null, "lastSyncAt": null, "lastExportAt": null
@@ -270,7 +270,7 @@ mặt sau: nghĩa · câu ví dụ (in đậm từ) 🔊 · nghĩa câu
 **Luyện tập:** chọn bộ → chọn dạng bài → học cả bộ theo thứ tự xáo trộn. Không đổi lịch ôn.
 
 **Cài đặt:**
-- Giao diện (Tự động/Sáng/Tối) · Giọng đọc (en-US/en-GB) · Tốc độ đọc (Chậm/Bình thường) · Số từ mới/ngày (5–20) · **Trình độ bắt đầu (A1/A2/B1/B2, mặc định A2)** · Tự đọc khi thẻ hiện (mặc định **tắt**).
+- Giao diện (Tự động/Sáng/Tối) · Giọng đọc (en-US/en-GB) · Tốc độ đọc (Chậm/Bình thường) · Số từ mới/ngày (5–20) · **Trình độ bắt đầu (A1/A2/B1/B2, mặc định A1)** · Tự đọc khi thẻ hiện (mặc định **tắt**).
 - **Đồng bộ (GĐ4):**
   - Ô "Địa chỉ máy Mac", nhập **một lần trên mỗi máy**. Ví dụ `https://ten-may.tailxxxx.ts.net`.
   - Nút "Kiểm tra kết nối", nút "Đồng bộ ngay", thời điểm đồng bộ gần nhất.
@@ -394,3 +394,4 @@ Màu sắc, kiểu chữ, hiệu ứng; chiến lược cache chi tiết; số c
 14. Tên app "Từ vựng TOEIC"; tên repo `tu-vung-toeic`.
 15. Chia ~1.080 từ thành A1 120 · A2 240 · B1 360 · B2 360 (bạn chốt "khoảng 1.000 từ" và cài đặt "Trình độ bắt đầu"; cách chia là của mình).
 16. App xếp bộ theo mức rồi mới theo thứ tự trong file; "Bộ N" đánh số theo thứ tự đã xếp.
+17. Trình độ bắt đầu mặc định A1, vì bạn muốn học lại từ đầu; muốn bỏ qua phần dễ thì chọn A2/B1/B2 trong Cài đặt.

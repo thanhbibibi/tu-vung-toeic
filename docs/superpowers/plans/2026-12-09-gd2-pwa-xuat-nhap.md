@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Make the GĐ1 flashcard app installable and fully offline on iPhone, move progress between devices with merge-style export/import, and grow the deck to 16 sets × 15 = 240 words — ready to push to GitHub Pages (the push itself is NOT in this plan; the controller asks the user first).
+**Goal:** Make the GĐ1 flashcard app installable and fully offline on iPhone, move progress between devices with merge-style export/import, and grow the deck to 360 words (round 1 of A1, A2 and B1; the remaining 720 words come in a separate content plan) — ready to push to GitHub Pages (the push itself is NOT in this plan; the controller asks the user first).
 
 **Architecture:** Two new pure modules (`js/merge.js`, `js/transfer.js`) carry all merge/import logic and are unit-tested in Node. A classic service worker (`sw.js`) precaches every app file under a cache named after a content hash of those files; a Node script recomputes the hash and a test fails when it is stale. UI changes are confined to Settings (Xuất / Nhập), a one-line reminder on Home, and an update banner.
 
@@ -247,12 +247,12 @@ Sets, in this order, exactly 15 words each: `b1-office` "Văn phòng & công vi�
   - `levelRank(level) → 0..3` (unknown level → `LEVELS.length`).
   - `validateDeck` stable-sorts `sets` by `levelRank(set.level)` (file order kept within a level), assigns `number` after sorting, builds `wordIds` in the sorted order, and copies the set's level onto each word object (`level`).
   - A set level outside `LEVELS` warns `` `Bộ ${id}: mức "${level}" không hợp lệ (A1, A2, B1, B2).` ``
-  - `newWordIds(deck, startLevel) → string[]`: `deck.wordIds` whose word level rank is ≥ `levelRank(startLevel)`. An unknown `startLevel` is treated as `'A2'`.
+  - `newWordIds(deck, startLevel) → string[]`: `deck.wordIds` whose word level rank is ≥ `levelRank(startLevel)`. An unknown `startLevel` is treated as `'A1'` (every word).
 - `js/srs.js`:
   - `buildQueue(wordIds, progress, today, newLimit, newIds = wordIds)`: reviews come from `wordIds` (every learned word, any level); fresh words come only from `newIds`.
   - `computeStats(wordIds, progress, today, newIds = wordIds)`: `fresh = min(newRemainingToday, unlearned words in newIds)`. Everything else is unchanged.
-- `js/storage.js`: default `shared` becomes `{ newPerDay: 10, startLevel: 'A2', updatedAt: null }`. Old saved progress gets `startLevel: 'A2'` through the existing defaults fill.
-- `js/transfer.js` `parseImport`: keep `shared.startLevel` when it is in `LEVELS`, else `'A2'`.
+- `js/storage.js`: default `shared` becomes `{ newPerDay: 10, startLevel: 'A1', updatedAt: null }`. Old saved progress gets `startLevel: 'A1'` through the existing defaults fill.
+- `js/transfer.js` `parseImport`: keep `shared.startLevel` when it is in `LEVELS`, else `'A1'`.
 - `study.js` and `home.js` compute `newWordIds(deck, progress.shared.startLevel)` and pass it to `buildQueue` / `computeStats`. The "Học thêm 5 từ" condition uses it too.
 - `settings.js`, section "Học tập": add `segmented('Trình độ bắt đầu', [['A1','A1'],['A2','A2'],['B1','B1'],['B2','B2']], progress.shared.startLevel, v => { setShared(progress, { startLevel: v }); ctx.save(); })`. Add the note `'Từ mới lấy từ trình độ này trở lên (A1 dành cho người mới bắt đầu). Từ đã học vẫn được ôn bình thường.'`
 
@@ -261,20 +261,20 @@ Sets, in this order, exactly 15 words each: `b1-office` "Văn phòng & công vi�
     - `sets are ordered by level, stable within a level, numbered after sorting`: raw sets `b1-x, a2-y, a1-z, a2-w` → ids `a1-z, a2-y, a2-w, b1-x`, numbers 1–4, and `wordIds` follow that order.
     - `words carry their set level`.
     - `unknown set level warns`.
-    - `newWordIds filters by start level`: A1 → all; B1 → only B1/B2; unknown → as A2.
+    - `newWordIds filters by start level`: A1 → all; B1 → only B1/B2; unknown → as A1.
   - **srs:**
     - `buildQueue takes fresh words only from newIds, reviews from all`.
     - `computeStats counts fresh only from newIds`.
-  - **storage:** update the `createEmptyProgress` shape test. Add `saved progress without startLevel loads with A2`.
-  - **transfer:** `parseImport keeps a valid startLevel, defaults an invalid one to A2`.
+  - **storage:** update the `createEmptyProgress` shape test. Add `saved progress without startLevel loads with A1`.
+  - **transfer:** `parseImport keeps a valid startLevel, defaults an invalid one to A1`.
 - [ ] **Step 2: Run to verify they fail** — `npm test`.
 - [ ] **Step 3: Implement.**
 - [ ] **Step 4: Run tests** — `npm test`, all pass. The real-file tests still pass, with no warnings.
 - [ ] **Step 5: Browser check** (`127.0.0.1`, any port except 8000), at 375×812:
-  1. Settings shows "Trình độ bắt đầu" with A2 selected.
+  1. Settings shows "Trình độ bắt đầu" with A1 selected.
   2. Choose B1: Home "từ mới" still counts, and "Học hôm nay" shows only B1 words as new.
-  3. Back to A2: A2 words come first.
-  4. The practice list is ordered A2 then B1.
+  3. Back to A1: A1 words come first.
+  4. The practice list is ordered A1, A2, B1.
   Clean up storage.
 - [ ] **Step 6: Commit** — `feat: cài đặt Trình độ bắt đầu, xếp bộ theo mức`
 
@@ -331,7 +331,7 @@ Content (Vietnamese, "bạn"):
 - **§4 Thêm bộ từ:**
   - After editing `words.json`, run `npm run bump` and then `npm test`. Explain that without the bump, the app installed on the iPhone keeps the old word list.
   - Each set's `level` must be one of A1/A2/B1/B2. The app orders sets by level, so a set appended at the end still lands in its level.
-- **"Trình độ bắt đầu"** (Cài đặt → Học tập): new words come from that level upward. The default is A2; A1 is for beginners. Words already learned keep their reviews.
+- **"Trình độ bắt đầu"** (Cài đặt → Học tập): new words come from that level upward. The default is A1 (start from the beginning); choose A2/B1/B2 to skip easier words. Words already learned keep their reviews.
 - **New "Cài lên iPhone":** open `https://<tên>.github.io/tu-vung-toeic/` in Safari → nút Chia sẻ → "Thêm vào MH chính". Always open the app from the icon. It works offline after the first open with internet. When the banner "Có bản mới — chạm để tải lại" appears, tap it.
 - **New "Xuất / Nhập tiến độ":**
   - Export: on iPhone the share sheet opens; choose "Lưu vào Tệp". On a computer the file downloads.
@@ -349,3 +349,29 @@ Content (Vietnamese, "bạn"):
 - [ ] **Step 1: Edit README.md.**
 - [ ] **Step 2: Run tests** — `npm test` passes; `npm run bump` reports no change (README is not an app asset).
 - [ ] **Step 3: Commit** — `docs: hướng dẫn giai đoạn 2 (cài iPhone, xuất/nhập, GitHub Pages)`
+
+---
+
+### Task 10: Words — 8 A1 sets (120 words) — executed right after Task 6, before Task 7
+
+**Files:**
+- Modify: `data/words.json` (append after `b1-general`; do not touch existing sets)
+- Modify: `tests/data.test.js`
+
+**Interfaces:**
+- Consumes: the same rules as Task 5, with `"level": "A1"`. The level checker's total becomes 360.
+
+Sets, in this order, exactly 15 words each: `a1-office` "Văn phòng & công việc" · `a1-meeting` "Họp & giao tiếp" · `a1-shopping` "Mua sắm & tiền bạc" · `a1-travel` "Đi lại & du lịch" · `a1-food` "Ăn uống & nhà hàng" · `a1-home` "Nhà cửa & đời sống" · `a1-health` "Sức khỏe & thời gian" · `a1-general` "Tổng hợp".
+
+A1-specific rules:
+- Content words only (nouns, verbs, adjectives, a few adverbs): no articles, pronouns, numbers, days of the week, months or other function words.
+- Prefer words that appear in TOEIC contexts.
+- Examples stay simple (A1 learner) but natural, 5–12 words.
+- IPA is required on every word, exactly as for the other levels.
+
+- [ ] **Step 1: Write the failing test** `real words.json: round-1 A1 sets exist with 15 words each`. Look the 8 ids up by id; each has 15 words and level `A1`.
+- [ ] **Step 2: Run to verify it fails** — `npm test`.
+- [ ] **Step 3: Write the 8 sets.**
+- [ ] **Step 4: Check levels** — run the checker; Expected: `# total 360 words, 0 mismatches`.
+- [ ] **Step 5: Run tests** — `npm test`, all pass.
+- [ ] **Step 6: Commit** — `content: thêm 8 bộ A1 (120 từ)`
