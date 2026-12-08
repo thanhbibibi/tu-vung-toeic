@@ -24,7 +24,7 @@ test('createEmptyProgress has the default shape', () => {
   const p = createEmptyProgress('d-abc123');
   assert.deepEqual(p, {
     schema: 1, deviceId: 'd-abc123', resetAt: null, words: {}, days: {},
-    shared: { newPerDay: 10, updatedAt: null },
+    shared: { newPerDay: 10, startLevel: 'A1', updatedAt: null },
     local: { theme: 'auto', voice: 'en-US', rate: 0.9, autoSpeak: false, syncUrl: null, lastSyncAt: null, lastExportAt: null },
   });
 });
@@ -180,4 +180,14 @@ test('replaceContents keeps object identity and drops stale keys', () => {
   assert.equal(out, ref);
   assert.deepEqual(target, { a: 2, b: 3 });
   assert.ok(!('stale' in target));
+});
+
+test('saved progress without startLevel loads with A1', () => {
+  const store = fakeStore({ [KEY]: JSON.stringify({
+    schema: 1, deviceId: 'd-old', resetAt: null, words: {}, days: {},
+    shared: { newPerDay: 12, updatedAt: '2026-12-01T10:00:00.000+07:00' }, local: {},
+  }) });
+  const { progress } = loadProgress(store);
+  assert.equal(progress.shared.startLevel, 'A1');
+  assert.equal(progress.shared.newPerDay, 12);
 });

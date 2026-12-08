@@ -1,4 +1,4 @@
-import { setLabel } from '../data.js';
+import { setLabel, newWordIds } from '../data.js';
 import { computeStats } from '../srs.js';
 import { todayKey } from '../dates.js';
 import { needsBackupReminder } from '../transfer.js';
@@ -18,7 +18,7 @@ function stat(num, label, extra) {
 
 export function render(root, ctx) {
   const { deck, progress } = ctx;
-  const st = computeStats(deck.wordIds, progress, todayKey());
+  const st = computeStats(deck.wordIds, progress, todayKey(), newWordIds(deck, progress.shared.startLevel));
 
   const screen = el('div', 'screen');
 

@@ -1,6 +1,7 @@
 // Xuất / nhập tiến độ: logic thuần, chạy được cả trong Node (không đụng DOM khi import).
 import { mergeProgress } from './merge.js';
 import { replaceContents } from './storage.js';
+import { LEVELS } from './data.js';
 import { todayKey, nowStamp, addDays } from './dates.js';
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -72,8 +73,12 @@ export function parseImport(text) {
   }
   const s = src.shared;
   const shared = isPlainObject(s) && Number.isInteger(s.newPerDay) && s.newPerDay >= 5 && s.newPerDay <= 20
-    ? { newPerDay: s.newPerDay, updatedAt: isParseableDate(s.updatedAt) ? s.updatedAt : null }
-    : { newPerDay: 10, updatedAt: null };
+    ? {
+      newPerDay: s.newPerDay,
+      startLevel: LEVELS.includes(s.startLevel) ? s.startLevel : 'A1',
+      updatedAt: isParseableDate(s.updatedAt) ? s.updatedAt : null,
+    }
+    : { newPerDay: 10, startLevel: 'A1', updatedAt: null };
 
   return {
     ok: true,

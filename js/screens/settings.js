@@ -202,7 +202,12 @@ export function render(root, ctx) {
   stepper.append(dec, val, inc);
   stepper.setAttribute('role', 'group');
   stepper.setAttribute('aria-labelledby', nid);
-  study.append(el('h2', null, 'Học tập'), nlab, stepper);
+  study.append(
+    el('h2', null, 'Học tập'), nlab, stepper,
+    segmented('Trình độ bắt đầu', [['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1'], ['B2', 'B2']],
+      progress.shared.startLevel, (v) => { setShared(progress, { startLevel: v }); ctx.save(); }),
+    el('p', 'setting-note', 'Từ mới lấy từ trình độ này trở lên (A1 dành cho người mới bắt đầu). Từ đã học vẫn được ôn bình thường.'),
+  );
 
   const danger = el('section', 'card settings-section');
   const reset = el('button', 'btn btn-danger', 'Xóa toàn bộ tiến độ');

@@ -1,4 +1,5 @@
 import { Session } from '../session.js';
+import { newWordIds } from '../data.js';
 import { buildQueue, newRemainingToday } from '../srs.js';
 import { recordAnswer } from '../storage.js';
 import { todayKey } from '../dates.js';
@@ -25,8 +26,9 @@ export function render(root, ctx, params = []) {
   const more = params[0] === 'more';
   const today = todayKey();
 
+  const newIds = newWordIds(deck, progress.shared.startLevel);
   const { reviews, fresh } = buildQueue(
-    deck.wordIds, progress, today, more ? MORE_COUNT : newRemainingToday(progress, today),
+    deck.wordIds, progress, today, more ? MORE_COUNT : newRemainingToday(progress, today), newIds,
   );
   const ids = more ? fresh : [...reviews, ...fresh];
   const freshSet = new Set(fresh);
@@ -41,7 +43,7 @@ export function render(root, ctx, params = []) {
     box.append(el('h2', null, 'Hôm nay xong rồi 🎉'));
     box.append(el('p', null, 'Bạn đã ôn hết các từ đến hạn.'));
     screen.append(box);
-    if (deck.wordIds.some((id) => !progress.words[id])) {
+    if (newIds.some((id) => !progress.words[id])) {
       const extra = el('a', 'btn btn-primary', `Học thêm ${MORE_COUNT} từ`);
       extra.href = '#/study/more';
       screen.append(extra);

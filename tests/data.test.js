@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { POS_VI, validateDeck, setLabel, loadDeck } from '../js/data.js';
+import { POS_VI, LEVELS, levelRank, newWordIds, validateDeck, setLabel, loadDeck } from '../js/data.js';
 
 const word = (id, w, extra = {}) => ({
   id, word: w, ipa: '/x/', pos: 'noun', meaning: 'nghĩa',
@@ -174,12 +174,14 @@ test('loadDeck rejects when the file is not valid JSON', async (t) => {
   await assert.rejects(loadDeck(), (err) => err instanceof Error && /dữ liệu từ vựng/i.test(err.message));
 });
 
-test('real data/words.json: 0 warnings, format ok, unique words, GĐ1 sets first', () => {
+test('real data/words.json: 0 warnings, format ok, unique words, sets sorted by level, file order kept', () => {
   const raw = JSON.parse(readFileSync(new URL('../data/words.json', import.meta.url), 'utf8'));
   const { deck, warnings } = validateDeck(raw);
   assert.deepEqual(warnings, []);
   assert.ok(deck.sets.length >= 1, 'no sets');
-  assert.deepEqual(deck.sets.slice(0, 2).map((s) => s.id), ['a2-office', 'a2-meeting']);
+  assert.deepEqual(deck.sets.slice(0, 8).map((s) => s.id),
+    ['a1-office', 'a1-meeting', 'a1-shopping', 'a1-travel', 'a1-food', 'a1-home', 'a1-health', 'a1-general']);
+  assert.deepEqual(deck.sets.filter((s) => s.level === 'A2').slice(0, 2).map((s) => s.id), ['a2-office', 'a2-meeting']);
   const all = deck.sets.flatMap((s) => s.words);
   const lower = all.map((w) => w.word.toLowerCase());
   assert.equal(new Set(lower).size, lower.length, 'duplicate word');
@@ -232,4 +234,42 @@ test('real words.json: a set whose id starts with a1-/a2-/b1-/b2- has that level
     checked++;
   }
   assert.ok(checked > 0, 'no level-prefixed sets');
+});
+
+const mkSet = (id, level, wordId) => ({
+  id, name: id, level,
+  words: [{ id: wordId, word: wordId, ipa: '/x/', pos: 'noun', meaning: 'm', example: `A ${wordId} here.`, exampleVi: 'v' }],
+});
+
+test('sets are ordered by level, stable within a level, numbered after sorting', () => {
+  const { deck, warnings } = validateDeck({ sets: [
+    mkSet('b1-x', 'B1', 'wx'), mkSet('a2-y', 'A2', 'wy'), mkSet('a1-z', 'A1', 'wz'), mkSet('a2-w', 'A2', 'ww'),
+  ] });
+  assert.deepEqual(warnings, []);
+  assert.deepEqual(deck.sets.map((s) => s.id), ['a1-z', 'a2-y', 'a2-w', 'b1-x']);
+  assert.deepEqual(deck.sets.map((s) => s.number), [1, 2, 3, 4]);
+  assert.deepEqual(deck.wordIds, ['wz', 'wy', 'ww', 'wx']);
+});
+
+test('words carry their set level', () => {
+  const { deck } = validateDeck({ sets: [mkSet('b1-x', 'B1', 'wx'), mkSet('a1-z', 'A1', 'wz')] });
+  assert.equal(deck.byId.get('wx').level, 'B1');
+  assert.equal(deck.byId.get('wz').level, 'A1');
+});
+
+test('unknown set level warns', () => {
+  const { warnings } = validateDeck({ sets: [mkSet('q-x', 'C2', 'wx')] });
+  assert.ok(warnings.includes('Bộ q-x: mức "C2" không hợp lệ (A1, A2, B1, B2).'), warnings.join('|'));
+});
+
+test('newWordIds filters by start level', () => {
+  const { deck } = validateDeck({ sets: [
+    mkSet('a1', 'A1', 'w1'), mkSet('a2', 'A2', 'w2'), mkSet('b1', 'B1', 'w3'), mkSet('b2', 'B2', 'w4'),
+  ] });
+  assert.deepEqual(LEVELS, ['A1', 'A2', 'B1', 'B2']);
+  assert.equal(levelRank('B1'), 2);
+  assert.equal(levelRank('zz'), 4);
+  assert.deepEqual(newWordIds(deck, 'A1'), ['w1', 'w2', 'w3', 'w4']);
+  assert.deepEqual(newWordIds(deck, 'B1'), ['w3', 'w4']);
+  assert.deepEqual(newWordIds(deck, 'zz'), ['w1', 'w2', 'w3', 'w4']);
 });

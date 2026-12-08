@@ -31,7 +31,7 @@ export function newRemainingToday(progress, today) {
   return Math.max(0, progress.shared.newPerDay - newDoneToday(progress, today));
 }
 
-export function buildQueue(wordIds, progress, today, newLimit) {
+export function buildQueue(wordIds, progress, today, newLimit, newIds = wordIds) {
   const reviews = wordIds
     .filter((id) => progress.words[id] && isDue(progress.words[id], today))
     .sort((a, b) => {
@@ -40,20 +40,20 @@ export function buildQueue(wordIds, progress, today, newLimit) {
       if (ra.due !== rb.due) return ra.due < rb.due ? -1 : 1;
       return ra.box - rb.box;
     });
-  const fresh = wordIds.filter((id) => !progress.words[id]).slice(0, newLimit);
+  const fresh = newIds.filter((id) => !progress.words[id]).slice(0, newLimit);
   return { reviews, fresh };
 }
 
-export function computeStats(wordIds, progress, today) {
+export function computeStats(wordIds, progress, today, newIds = wordIds) {
   let due = 0;
   let mastered = 0;
-  let unlearned = 0;
   for (const id of wordIds) {
     const rec = progress.words[id];
-    if (!rec) { unlearned++; continue; }
+    if (!rec) continue;
     if (isDue(rec, today)) due++;
     if (rec.box >= MASTERED_BOX) mastered++;
   }
+  const unlearned = newIds.filter((id) => !progress.words[id]).length;
   const studied = new Set(
     Object.keys(progress.days).filter((day) => Object.keys(progress.days[day]).length > 0),
   );

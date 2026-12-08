@@ -71,7 +71,7 @@ test('parseImport drops broken word records and counts them', () => {
   assert.deepEqual(Object.keys(r.progress.words).sort(), ['a', 'b']);
   assert.equal(r.exportedAt, null);
   assert.equal(r.progress.deviceId, 'import');
-  assert.deepEqual(r.progress.shared, { newPerDay: 10, updatedAt: null });
+  assert.deepEqual(r.progress.shared, { newPerDay: 10, startLevel: 'A1', updatedAt: null });
   assert.equal(r.progress.resetAt, null);
 });
 
@@ -119,4 +119,14 @@ test('needsBackupReminder', () => {
 test('formatDayVi', () => {
   assert.equal(formatDayVi('2026-12-09T08:00:00.000+07:00'), '09/12/2026');
   assert.equal(formatDayVi('2026-12-09'), '09/12/2026');
+});
+
+test('parseImport keeps a valid startLevel, defaults an invalid one to A1', () => {
+  const mk = (shared) => JSON.stringify({ app: 'tuvung', format: 1, progress: { words: {}, shared } });
+  const ok = parseImport(mk({ newPerDay: 8, startLevel: 'B1', updatedAt: '2026-12-08T10:00:00.000+07:00' }));
+  assert.equal(ok.progress.shared.startLevel, 'B1');
+  assert.equal(ok.progress.shared.newPerDay, 8);
+  assert.equal(parseImport(mk({ newPerDay: 8, startLevel: 'C9', updatedAt: null })).progress.shared.startLevel, 'A1');
+  assert.equal(parseImport(mk({ newPerDay: 8, updatedAt: null })).progress.shared.startLevel, 'A1');
+  assert.equal(parseImport(mk(null)).progress.shared.startLevel, 'A1');
 });

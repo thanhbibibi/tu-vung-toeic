@@ -108,3 +108,16 @@ test('computeStats fresh is capped by unlearned words', () => {
   const p = progress({ a: rec(2, '2026-12-20') });
   assert.equal(computeStats(['a', 'b'], p, T).fresh, 1);
 });
+
+test('buildQueue takes fresh words only from newIds, reviews from all', () => {
+  const p = progress({ a: rec(1, '2026-12-08') });
+  const q = buildQueue(['a', 'n1', 'n2', 'n3'], p, T, 5, ['n2', 'n3']);
+  assert.deepEqual(q.reviews, ['a']);
+  assert.deepEqual(q.fresh, ['n2', 'n3']);
+});
+
+test('computeStats counts fresh only from newIds', () => {
+  const p = progress({ a: rec(2, '2026-12-20') });
+  assert.equal(computeStats(['a', 'n1', 'n2', 'n3'], p, T, ['n3']).fresh, 1);
+  assert.equal(computeStats(['a', 'n1', 'n2', 'n3'], p, T, []).fresh, 0);
+});

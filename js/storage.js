@@ -32,7 +32,7 @@ function hasBackupOf(store, raw) {
   return false;
 }
 
-const defaultShared = () => ({ newPerDay: 10, updatedAt: null });
+const defaultShared = () => ({ newPerDay: 10, startLevel: 'A1', updatedAt: null });
 const defaultLocal = () => ({
   theme: 'auto', voice: 'en-US', rate: 0.9, autoSpeak: false,
   syncUrl: null, lastSyncAt: null, lastExportAt: null,

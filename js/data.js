@@ -4,6 +4,13 @@ export const POS_VI = {
   determiner: 'từ hạn định', phrase: 'cụm từ',
 };
 
+export const LEVELS = ['A1', 'A2', 'B1', 'B2'];
+
+export function levelRank(level) {
+  const i = LEVELS.indexOf(level);
+  return i === -1 ? LEVELS.length : i;
+}
+
 const SET_FIELDS = ['id', 'name', 'level'];
 const WORD_FIELDS = ['id', 'word', 'ipa', 'pos', 'meaning', 'example', 'exampleVi'];
 
@@ -46,7 +53,11 @@ export function validateDeck(raw) {
       seenSetIds.add(rawSet.id);
     }
 
-    const set = { id: rawSet.id, name: rawSet.name, level: rawSet.level, number: sets.length + 1, words: [] };
+    if (hasText(rawSet.level) && !LEVELS.includes(rawSet.level)) {
+      warnings.push(`Bộ ${rawSet.id ?? i + 1}: mức "${rawSet.level}" không hợp lệ (${LEVELS.join(', ')}).`);
+    }
+
+    const set = { id: rawSet.id, name: rawSet.name, level: rawSet.level, number: 0, words: [] };
     sets.push(set);
 
     if (!Array.isArray(rawSet.words)) {
@@ -79,14 +90,26 @@ export function validateDeck(raw) {
         warnings.push(`${label}: câu ví dụ không chứa nguyên từ "${rawWord.word}".`);
       }
 
-      const w = { ...rawWord, setId: set.id };
+      const w = { ...rawWord, setId: set.id, level: set.level };
       set.words.push(w);
-      wordIds.push(w.id);
       byId.set(w.id, w);
     });
   });
 
+  // Sắp theo mức A1 → B2; Array.prototype.sort ổn định nên thứ tự trong file được giữ trong cùng mức.
+  sets.sort((a, b) => levelRank(a.level) - levelRank(b.level));
+  sets.forEach((set, i) => {
+    set.number = i + 1;
+    for (const w of set.words) wordIds.push(w.id);
+  });
+
   return { deck: { sets, wordIds, byId }, warnings };
+}
+
+// Từ mới chỉ lấy từ trình độ bắt đầu trở lên; mức lạ coi như A1 (mọi từ).
+export function newWordIds(deck, startLevel) {
+  const min = LEVELS.includes(startLevel) ? levelRank(startLevel) : 0;
+  return deck.wordIds.filter((id) => levelRank(deck.byId.get(id).level) >= min);
 }
 
 export function setLabel(set) {
