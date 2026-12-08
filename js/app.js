@@ -7,6 +7,7 @@ import * as home from './screens/home.js';
 import * as study from './screens/study.js';
 import * as practice from './screens/practice.js';
 import * as settings from './screens/settings.js';
+import { registerServiceWorker } from './pwa.js';
 
 // Bảng route: các giai đoạn sau chỉ cần thêm một dòng mỗi route.
 // Khóa là đoạn đầu của hash; giá trị là module có render(root, ctx, params).
@@ -90,6 +91,17 @@ function showError(message, { label = 'Thử lại', action = start } = {}) {
   root.replaceChildren(box);
 }
 
+let updateBannerShown = false;
+function showUpdateBanner(apply) {
+  if (updateBannerShown) return;
+  updateBannerShown = true;
+  const btn = document.createElement('button');
+  btn.className = 'update-banner';
+  btn.textContent = 'Có bản mới — chạm để tải lại';
+  btn.addEventListener('click', () => apply());
+  document.body.append(btn);
+}
+
 async function start() {
   let deck;
   try {
@@ -121,6 +133,7 @@ async function start() {
     speech: createSpeech(() => ({ voice: ctx.progress.local.voice, rate: ctx.progress.local.rate })),
   };
   route();
+  registerServiceWorker({ onUpdateReady: showUpdateBanner });
   const shown = blocked ? STORAGE_BLOCKED_NOTICE : notice;
   if (shown) { lastNotice = shown; toast(shown); }
   try { navigator.storage?.persist?.()?.catch?.(() => {}); } catch (e) { /* bỏ qua */ }

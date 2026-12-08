@@ -1,1 +1,1 @@
-{"name":"tu-vung-toeic","private":true,"type":"module","scripts":{"test":"TZ=Asia/Ho_Chi_Minh node --test"}}
+{"name":"tu-vung-toeic","private":true,"type":"module","scripts":{"test":"TZ=Asia/Ho_Chi_Minh node --test","bump":"node scripts/bump-sw.mjs"}}
