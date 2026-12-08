@@ -1,10 +1,10 @@
 # Từ vựng TOEIC
 
-Ứng dụng học từ vựng tiếng Anh bằng thẻ lật, có nghĩa tiếng Việt, phiên âm, câu ví dụ và phát âm. Ứng dụng chạy ngay trong trình duyệt, không cần cài thêm gì ngoài Python (máy Mac đã có sẵn).
+Ứng dụng học từ vựng tiếng Anh bằng thẻ lật, có nghĩa tiếng Việt, phiên âm, câu ví dụ và phát âm. Ứng dụng chạy ngay trong trình duyệt. Để chạy chỉ cần `python3` (máy Mac thường đã có sẵn; nếu macOS hiện hộp thoại đề nghị cài công cụ dành cho nhà phát triển, bấm **Install**). Phần chạy test (mục 3) chỉ cần khi bạn thêm từ mới, và cần cài thêm Node.js.
 
 ## 1. Chạy trên máy Mac
 
-Mở ứng dụng Terminal, đi tới thư mục của dự án, rồi chạy:
+Mở ứng dụng Terminal, rồi đi tới thư mục của dự án: gõ `cd ` (có một dấu cách sau chữ cd), kéo thư mục dự án từ Finder thả vào cửa sổ Terminal, rồi bấm Enter. Sau đó chạy:
 
 ```bash
 python3 -m http.server 8000
@@ -12,7 +12,7 @@ python3 -m http.server 8000
 
 Sau đó mở trình duyệt và vào địa chỉ:
 
-```
+```text
 http://localhost:8000
 ```
 
@@ -34,27 +34,28 @@ python3 -m http.server 8000
 ```
 
 4. Nếu macOS hiện hộp thoại hỏi về tường lửa (firewall), bấm **Cho phép** (Allow).
-5. Trên iPhone, mở Safari và vào địa chỉ sau, thay `<tên>` bằng tên máy vừa lấy ở bước 2:
+5. Trên iPhone, mở Safari và vào địa chỉ sau, thay `<tên>` bằng tên máy vừa lấy ở bước 2 (bỏ cả hai dấu `<` `>`). Lệnh `scutil` chỉ in tên, không có `.local`, nên bạn tự thêm `.local` như dưới đây. Ví dụ tên máy là `may-cua-ban` thì địa chỉ là `http://may-cua-ban.local:8000`:
 
-```
+```text
 http://<tên>.local:8000
 ```
 
-6. Học xong, quay lại Terminal trên Mac và bấm `Ctrl+C` để tắt server.
+6. Nếu không nghe thấy tiếng phát âm, hãy tăng âm lượng và gạt công tắc im lặng trên iPhone sang chế độ có tiếng.
+7. Học xong, quay lại Terminal trên Mac và bấm `Ctrl+C` để tắt server.
 
 ## 3. Chạy test
 
-Cần có Node.js. Trong thư mục dự án, chạy:
+Mục này chỉ cần khi bạn thêm từ mới. Cần cài Node.js trước (tải ở nodejs.org, hoặc chạy `brew install node` nếu bạn dùng Homebrew). Mở Terminal và đi tới thư mục dự án như ở mục 1 (gõ `cd `, kéo thư mục vào Terminal, bấm Enter), rồi chạy:
 
 ```bash
 npm test
 ```
 
-Nếu tất cả đều PASS là ổn.
+Nếu thành công, cuối kết quả có các dòng `ℹ pass 62` và `ℹ fail 0` (số `pass` có thể khác khi có thêm test, miễn `fail` là 0).
 
 ## 4. Thêm bộ từ
 
-Từ vựng nằm trong file `data/words.json`. Mỗi bộ từ là một khối trong mảng `sets`. Muốn thêm bộ mới, chép một khối bộ từ vào cuối mảng `sets`, rồi sửa nội dung.
+Từ vựng nằm trong file `data/words.json`. Mỗi bộ từ là một khối trong mảng `sets`. Muốn thêm bộ mới, chép một khối bộ từ vào cuối mảng `sets`, rồi sửa nội dung. Nhớ đặt dấu phẩy `,` giữa hai khối bộ từ liền nhau (khối cuối cùng thì không có dấu phẩy sau nó). Các từ nằm bên trong mảng `words` của bộ, và giữa hai từ liền nhau cũng cần dấu phẩy.
 
 Ví dụ một từ trong bộ `a2-office`:
 
