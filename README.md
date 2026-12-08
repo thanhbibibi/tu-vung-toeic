@@ -1,6 +1,6 @@
 # Từ vựng TOEIC
 
-Ứng dụng học từ vựng tiếng Anh bằng thẻ lật, có nghĩa tiếng Việt, phiên âm, câu ví dụ và phát âm. Ứng dụng chạy ngay trong trình duyệt, và có thể cài lên màn hình chính của iPhone (mục 3). Để chạy trên Mac chỉ cần `python3` (máy Mac thường đã có sẵn; nếu macOS hiện hộp thoại đề nghị cài công cụ dành cho nhà phát triển, bấm **Install**). Phần chạy test (mục 3) chỉ cần khi bạn thêm từ mới, và cần cài thêm Node.js.
+Ứng dụng học từ vựng tiếng Anh bằng thẻ lật, có nghĩa tiếng Việt, phiên âm, câu ví dụ và phát âm. Ứng dụng chạy ngay trong trình duyệt, và có thể cài lên màn hình chính của iPhone (mục 3). Để chạy trên Mac chỉ cần `python3` (máy Mac thường đã có sẵn; nếu macOS hiện hộp thoại đề nghị cài công cụ dành cho nhà phát triển, bấm **Install**). Phần chạy test (mục 5) chỉ cần khi bạn thêm từ mới, và cần cài thêm Node.js.
 
 ## 1. Chạy trên máy Mac
 
@@ -171,7 +171,7 @@ Kho mã này để công khai và chỉ chứa code cùng danh sách từ, khôn
 - Hiện có 360 từ (8 bộ mỗi trình độ A1, A2, B1). Các từ còn lại (A2 đợt 2, B1 đợt 2-3 và B2) sẽ được thêm ở các đợt sau, hướng tới khoảng 1.080 từ. Cài đặt đã có lựa chọn B2 nhưng chưa có bộ B2, nên chọn B2 lúc này chưa có từ mới.
 - Các dạng bài tập khác sẽ có ở giai đoạn 3.
 - Đồng bộ giữa các thiết bị qua máy Mac sẽ có ở giai đoạn 4. Hiện tại muốn chuyển tiến độ sang thiết bị khác, hãy dùng Xuất / Nhập (mục 4).
-- Mở bằng http thường qua Wi-Fi (mục 2) thì không học offline được. Muốn học offline, hãy dùng GitHub Pages (mục 3) hoặc `localhost`.
+- Mở bằng http thường qua Wi-Fi (mục 2) thì không học offline được. Muốn học offline, hãy dùng GitHub Pages (mục 7) hoặc `localhost`.
 - Tiến độ học lưu riêng trong từng trình duyệt và từng ứng dụng đã cài. Xóa dữ liệu trang web sẽ làm mất tiến độ, nên hãy xuất để sao lưu.
 - Tiến độ gắn với đúng địa chỉ trang: luôn mở cùng một địa chỉ; `localhost` và `127.0.0.1` được tính là hai địa chỉ khác nhau.
 - Đừng dùng tab Duyệt web riêng tư (Private): đóng tab là mất tiến độ.
