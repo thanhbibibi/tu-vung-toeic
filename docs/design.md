@@ -68,7 +68,7 @@ Bạn là sinh viên năm 4, TOEIC 550, vốn từ còn mỏng, đang theo lộ 
 | GĐ | Nội dung | Bạn thử bằng cách |
 |---|---|---|
 | **1** | Khung app, màn hình chính, "Học hôm nay" với dạng lật thẻ, Leitner, Luyện tập (lật thẻ), Cài đặt, nút loa, chế độ tối, **2 bộ đầu (30 từ)**. Dữ liệu tiến độ đã sẵn sàng để gộp (5.6) | Chạy trên máy Mac; mở thử trên iPhone qua Wi-Fi nhà |
-| **2** | PWA (học offline, cài lên màn hình chính), xuất/nhập file kiểu **gộp**, **đẩy lên GitHub Pages** (hỏi bạn trước), soạn đủ **240 từ** | Cài lên iPhone thật, học ngoài đường |
+| **2** | PWA (học offline, cài lên màn hình chính), xuất/nhập file kiểu **gộp**, cài đặt **Trình độ bắt đầu**, **đẩy lên GitHub Pages** (hỏi bạn trước), soạn **240 từ** đầu; sau đó các đợt nội dung đưa tổng lên **~1.080 từ (A1–B2)** | Cài lên iPhone thật, học ngoài đường |
 | **3** | Trắc nghiệm 2 chiều, điền từ, nghe và gõ | Trên iPhone |
 | **4** | **Đồng bộ qua máy Mac**: máy chủ Node, tự chạy khi đăng nhập, Tailscale, phần đồng bộ trong app | Học trên iPhone ban ngày, tối mở máy Mac thấy tiến độ đã khớp |
 
@@ -140,11 +140,19 @@ Thư mục `server/` nằm trong repo công khai nhưng không chứa bí mật 
 - Phiên âm theo giọng Mỹ **(đề xuất)**. Mỗi từ chỉ xuất hiện một lần. Mỗi bộ khoảng 15 từ.
 - Muốn thêm bộ, chép một khối `{ "id": …, "words": [...] }` vào cuối mảng `sets`.
 
-**16 bộ (đề xuất):** A2 trước, B1 sau. Mỗi mức có 8 chủ đề: Văn phòng & công việc; Họp & giao tiếp; Mua sắm & tiền bạc; Đi lại & du lịch; Ăn uống & nhà hàng; Nhà cửa & đời sống; Sức khỏe & thời gian; Tổng hợp. Mã bộ: `a2-office`, `a2-meeting`, `a2-shopping`, `a2-travel`, `a2-food`, `a2-home`, `a2-health`, `a2-general`, và tương tự `b1-…`.
-- GĐ1 soạn trước `a2-office` và `a2-meeting`.
-- Mức A2/B1 dựa trên hiểu biết của mình về Oxford 3000. Nếu lấy được danh sách chính thức thì mình đối chiếu lại. Bạn nên xem lướt phiên âm, nghĩa và câu ví dụ.
+**Khoảng 1.080 từ, 72 bộ, 4 mức từ người mới đến B2 (bạn chốt "khoảng 1.000 từ").**
+- Một **vòng** gồm 8 bộ theo 8 chủ đề: Văn phòng & công việc; Họp & giao tiếp; Mua sắm & tiền bạc; Đi lại & du lịch; Ăn uống & nhà hàng; Nhà cửa & đời sống; Sức khỏe & thời gian; Tổng hợp. Mỗi vòng có 120 từ.
+- Số vòng mỗi mức: **A1** 1 vòng (120 từ), **A2** 2 vòng (240), **B1** 3 vòng (360), **B2** 3 vòng (360).
+- Mã bộ vòng 1: `a2-office`, `a2-meeting`, `a2-shopping`, `a2-travel`, `a2-food`, `a2-home`, `a2-health`, `a2-general`, và tương tự `a1-…`, `b1-…`, `b2-…`. Vòng 2 và 3 thêm hậu tố `-2`, `-3` vào cả mã và tên, ví dụ `b1-travel-3`, tên "Đi lại & du lịch 3".
+- **Mức của từ:** theo danh sách Oxford 3000 chính thức (mức thấp nhất của từ), đã đối chiếu ngày 2026-12-09. Bộ mức nào chỉ chứa từ mức đó. Danh sách này chỉ dùng để đối chiếu, không đưa vào repo.
+- **App xếp bộ theo mức** (A1 → A2 → B1 → B2). Các bộ cùng mức giữ thứ tự trong file, và "Bộ N" đánh số theo thứ tự đã xếp. Nhờ vậy bộ bạn tự thêm vào cuối file vẫn đứng đúng chỗ theo mức.
+- **Soạn theo đợt:**
+  - GĐ1 soạn `a2-office` và `a2-meeting`.
+  - GĐ2 soạn vòng 1 của A2 và B1 (đủ 240 từ đầu).
+  - Phần còn lại soạn thành các đợt nội dung sau GĐ2, mỗi đợt một vòng (120 từ) và có rà soát riêng. App trên iPhone nhận từ mới qua thông báo "Có bản mới".
+- Bạn nên xem lướt phiên âm, nghĩa và câu ví dụ.
 
-**Lưu ý:** 240 từ học 10 từ/ngày chỉ đủ khoảng 3–4 tuần. Riêng A2 và B1 của Oxford 3000 có khoảng 1.600 từ, đủ cho cả lộ trình. Các đợt sau soạn thêm theo đúng định dạng này.
+**Lưu ý:** 1.080 từ, học 10–12 từ/ngày, đủ khoảng 3 tháng.
 
 ### 5.4 Ôn tập: hệ Leitner (đề xuất)
 
@@ -162,7 +170,10 @@ Thư mục `server/` nằm trong repo công khai nhưng không chứa bí mật 
 ### 5.5 "Học hôm nay"
 
 1. Hàng đợi: các từ đến hạn trước (từ có hạn sớm hơn đứng trước; cùng hạn thì hộp thấp hơn đứng trước), sau đó tới từ mới.
-2. Số từ mới = `số từ mới/ngày` (mặc định 10, chỉnh được 5–20) trừ số từ mới đã học hôm nay **trên mọi máy** (tính theo dữ liệu đã đồng bộ). Từ mới lấy theo thứ tự trong file.
+2. Số từ mới = `số từ mới/ngày` (mặc định 10, chỉnh được 5–20) trừ số từ mới đã học hôm nay **trên mọi máy** (tính theo dữ liệu đã đồng bộ). Từ mới lấy theo thứ tự bộ đã xếp (5.3).
+   - **Trình độ bắt đầu (bạn chốt):** từ mới chỉ lấy từ các bộ có mức bằng hoặc cao hơn trình độ này. Cài đặt dùng chung cho mọi máy, gồm A1/A2/B1/B2, mặc định **A2**.
+   - Từ đã học vẫn được ôn đúng lịch, kể cả khi thấp hơn trình độ bắt đầu.
+   - Các bộ thấp hơn vẫn luyện tập được trong "Luyện tập".
 3. Lưu sau **mỗi** câu trả lời. Thoát giữa chừng không mất gì.
 4. Hết phiên: hiện thống kê, có nút "Về trang chủ", và thử đồng bộ (GĐ4).
 5. Hết việc trong ngày: hiện "Hôm nay xong rồi" kèm nút **"Học thêm 5 từ"** **(đề xuất)**.
@@ -193,7 +204,7 @@ Khóa: `tuvung.v1`
   "days": {
     "2026-12-08": { "d-7f3a91": { "reviewed": 12, "new": 10 } }
   },
-  "shared": { "newPerDay": 10, "updatedAt": "2026-12-01T09:00:00.000+07:00" },
+  "shared": { "newPerDay": 10, "startLevel": "A2", "updatedAt": "2026-12-01T09:00:00.000+07:00" },
   "local": {
     "theme": "auto", "voice": "en-US", "rate": 0.9, "autoSpeak": false,
     "syncUrl": null, "lastSyncAt": null, "lastExportAt": null
@@ -259,7 +270,7 @@ mặt sau: nghĩa · câu ví dụ (in đậm từ) 🔊 · nghĩa câu
 **Luyện tập:** chọn bộ → chọn dạng bài → học cả bộ theo thứ tự xáo trộn. Không đổi lịch ôn.
 
 **Cài đặt:**
-- Giao diện (Tự động/Sáng/Tối) · Giọng đọc (en-US/en-GB) · Tốc độ đọc (Chậm/Bình thường) · Số từ mới/ngày (5–20) · Tự đọc khi thẻ hiện (mặc định **tắt**).
+- Giao diện (Tự động/Sáng/Tối) · Giọng đọc (en-US/en-GB) · Tốc độ đọc (Chậm/Bình thường) · Số từ mới/ngày (5–20) · **Trình độ bắt đầu (A1/A2/B1/B2, mặc định A2)** · Tự đọc khi thẻ hiện (mặc định **tắt**).
 - **Đồng bộ (GĐ4):**
   - Ô "Địa chỉ máy Mac", nhập **một lần trên mỗi máy**. Ví dụ `https://ten-may.tailxxxx.ts.net`.
   - Nút "Kiểm tra kết nối", nút "Đồng bộ ngay", thời điểm đồng bộ gần nhất.
@@ -381,3 +392,5 @@ Màu sắc, kiểu chữ, hiệu ứng; chiến lược cache chi tiết; số c
 12. Cài đặt giao diện và giọng đọc riêng từng máy; số từ mới/ngày dùng chung.
 13. Có nút loa đọc câu ví dụ; có phím tắt trên máy tính.
 14. Tên app "Từ vựng TOEIC"; tên repo `tu-vung-toeic`.
+15. Chia ~1.080 từ thành A1 120 · A2 240 · B1 360 · B2 360 (bạn chốt "khoảng 1.000 từ" và cài đặt "Trình độ bắt đầu"; cách chia là của mình).
+16. App xếp bộ theo mức rồi mới theo thứ tự trong file; "Bộ N" đánh số theo thứ tự đã xếp.
