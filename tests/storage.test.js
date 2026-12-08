@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  KEY, createEmptyProgress, loadProgress, saveProgress,
+  KEY, STORAGE_BLOCKED_NOTICE, createMemoryStore, createEmptyProgress, loadProgress, saveProgress,
   recordAnswer, resetProgress, replaceContents, setShared, setLocal,
 } from '../js/storage.js';
 import { todayKey } from '../js/dates.js';
@@ -63,6 +63,40 @@ test('getItem throwing yields fresh progress and a notice', () => {
   const { progress, notice } = loadProgress(store);
   assert.ok(notice);
   assert.deepEqual(progress.words, {});
+});
+
+test('getItem throwing gives the storage-blocked notice', () => {
+  const store = { ...fakeStore(), getItem() { throw new Error('denied'); } };
+  assert.equal(loadProgress(store).notice, STORAGE_BLOCKED_NOTICE);
+});
+
+test('corrupt value is backed up once even when loaded twice', () => {
+  const store = fakeStore({ [KEY]: '{bad' });
+  loadProgress(store);
+  loadProgress(store);
+  assert.equal(keysOf(store).filter((k) => k.startsWith('tuvung.v1.corrupt-')).length, 1);
+});
+
+test('a different corrupt value gets its own backup', () => {
+  const store = fakeStore({ [KEY]: '{bad' });
+  loadProgress(store);
+  store.setItem(KEY, '{bad2');
+  loadProgress(store);
+  assert.equal(keysOf(store).filter((k) => k.startsWith('tuvung.v1.corrupt-')).length, 2);
+});
+
+test('createMemoryStore round-trips and supports key/length', () => {
+  const s = createMemoryStore();
+  assert.equal(s.length, 0);
+  assert.equal(s.getItem('a'), null);
+  s.setItem('a', 1);
+  s.setItem('b', 'x');
+  assert.equal(s.getItem('a'), '1');
+  assert.equal(s.length, 2);
+  assert.deepEqual([s.key(0), s.key(1), s.key(2)], ['a', 'b', null]);
+  s.removeItem('a');
+  assert.equal(s.getItem('a'), null);
+  assert.equal(s.length, 1);
 });
 
 test('missing keys are filled without overwriting existing values', () => {

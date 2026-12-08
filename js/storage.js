@@ -5,6 +5,33 @@ export const KEY = 'tuvung.v1';
 
 const CORRUPT_NOTICE = 'Dữ liệu tiến độ bị lỗi nên đã được cất riêng; app bắt đầu lại từ đầu.';
 
+export const STORAGE_BLOCKED_NOTICE = 'Trình duyệt đang chặn lưu dữ liệu, nên tiến độ sẽ mất khi đóng trang. Hãy tắt duyệt riêng tư hoặc cho phép trang web lưu dữ liệu.';
+
+const CORRUPT_PREFIX = `${KEY}.corrupt-`;
+
+// Kho tạm trong bộ nhớ, dùng khi localStorage bị chặn (tiến độ mất khi đóng trang).
+export function createMemoryStore() {
+  const m = new Map();
+  return {
+    getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => { m.set(k, String(v)); },
+    removeItem: (k) => { m.delete(k); },
+    key: (i) => [...m.keys()][i] ?? null,
+    get length() { return m.size; },
+  };
+}
+
+// Đã có bản sao lưu y hệt chưa? (tránh thêm khóa mới mỗi lần nạp lại)
+function hasBackupOf(store, raw) {
+  try {
+    for (let i = 0; i < store.length; i++) {
+      const k = store.key(i);
+      if (typeof k === 'string' && k.startsWith(CORRUPT_PREFIX) && store.getItem(k) === raw) return true;
+    }
+  } catch { /* không duyệt được thì cứ ghi */ }
+  return false;
+}
+
 const defaultShared = () => ({ newPerDay: 10, updatedAt: null });
 const defaultLocal = () => ({
   theme: 'auto', voice: 'en-US', rate: 0.9, autoSpeak: false,
@@ -42,7 +69,7 @@ export function loadProgress(store = globalThis.localStorage) {
   try {
     raw = store.getItem(KEY);
   } catch {
-    return { progress: createEmptyProgress(), notice: CORRUPT_NOTICE };
+    return { progress: createEmptyProgress(), notice: STORAGE_BLOCKED_NOTICE };
   }
   if (raw === null || raw === undefined) return { progress: createEmptyProgress(), notice: null };
   let parsed;
@@ -53,7 +80,11 @@ export function loadProgress(store = globalThis.localStorage) {
   }
   if (!isPlainObject(parsed)) {
     try {
-      store.setItem(`${KEY}.corrupt-${Date.now()}`, raw);
+      if (!hasBackupOf(store, raw)) {
+        let stamp = Date.now();
+        while (store.getItem(`${CORRUPT_PREFIX}${stamp}`) !== null) stamp += 1; // không đè bản sao lưu khác cùng mili giây
+        store.setItem(`${CORRUPT_PREFIX}${stamp}`, raw);
+      }
     } catch { /* backup is best effort */ }
     return { progress: createEmptyProgress(), notice: CORRUPT_NOTICE };
   }
