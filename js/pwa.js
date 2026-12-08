@@ -5,24 +5,32 @@ export function registerServiceWorker({ onUpdateReady } = {}) {
   if (!secure) return;
 
   let reloading = false;
+  let hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // Lần cài đầu: clients.claim() đổi controller từ null sang SW, không cần tải lại.
+    if (!hadController) { hadController = true; return; }
     if (reloading) return;
     reloading = true;
     location.reload();
   });
 
   navigator.serviceWorker.register('./sw.js').then((reg) => {
-    const apply = (worker) => () => worker.postMessage({ type: 'SKIP_WAITING' });
-    const offer = (worker) => {
-      // Lần cài đầu (chưa có controller) không phải "bản mới".
-      if (navigator.serviceWorker.controller && onUpdateReady) onUpdateReady(apply(worker));
+    // Tìm worker đang chờ lúc chạm (bản chờ có thể đã đổi từ lúc hiện nút).
+    const apply = () => {
+      const w = reg.waiting;
+      if (w) w.postMessage({ type: 'SKIP_WAITING' });
+      else location.reload();
     };
-    if (reg.waiting) offer(reg.waiting);
+    const offer = () => {
+      // Lần cài đầu (chưa có controller) không phải "bản mới".
+      if (navigator.serviceWorker.controller && onUpdateReady) onUpdateReady(apply);
+    };
+    if (reg.waiting) offer();
     reg.addEventListener('updatefound', () => {
       const w = reg.installing;
       if (!w) return;
       w.addEventListener('statechange', () => {
-        if (w.state === 'installed') offer(w);
+        if (w.state === 'installed') offer();
       });
     });
     document.addEventListener('visibilitychange', () => {
