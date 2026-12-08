@@ -90,3 +90,40 @@ h1, h2, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Thẻ lật */
+.study { min-height: 100vh; min-height: 100dvh; }
+.study-counter { color: var(--ink-soft); font-variant-numeric: tabular-nums; font-weight: 600; padding-right: 8px; }
+.study-card { display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.flashcard { perspective: 1200px; flex: 1; display: flex; min-height: 320px; }
+.flashcard-inner {
+  position: relative; width: 100%; min-height: 320px; cursor: pointer;
+  transform-style: preserve-3d; transition: transform .45s ease; border-radius: var(--radius);
+}
+.is-flipped .flashcard-inner { transform: rotateY(180deg); }
+.flashcard-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 24px 20px; text-align: center; overflow-y: auto;
+}
+.flashcard-back { transform: rotateY(180deg); }
+.card-head { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.card-word { font-size: 2.25rem; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.card-ipa { color: var(--ink-soft); font-size: 1.125rem; }
+.card-pos { color: var(--accent); font-weight: 600; }
+.card-hint { color: var(--ink-soft); font-size: .875rem; margin-top: 12px; }
+.card-meaning { font-size: 1.75rem; font-weight: 750; }
+.card-example-row { display: flex; align-items: center; gap: 4px; }
+.card-example { font-size: 1.0625rem; text-align: left; }
+.card-example strong { background: linear-gradient(transparent 60%, var(--mark) 60%); }
+.card-example-vi { color: var(--ink-soft); font-size: .9375rem; }
+.speak-btn { flex: none; font-size: 1.25rem; }
+.rate-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn-rate { min-height: 56px; font-size: 1.0625rem; }
+.btn-rate:disabled { opacity: .4; cursor: not-allowed; }
+.btn-no { border-color: var(--danger); color: var(--danger); }
+.btn-yes { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.study-end { padding: 28px 20px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+.study-end h2 { font-size: 1.5rem; }
+.study-summary { color: var(--ink-soft); }
+.topbar[hidden] { display: none; }

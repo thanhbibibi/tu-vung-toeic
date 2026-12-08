@@ -1,12 +1,14 @@
 import { loadDeck } from './data.js';
 import { loadProgress, saveProgress } from './storage.js';
 import * as home from './screens/home.js';
+import * as study from './screens/study.js';
 
 // Bảng route: các giai đoạn sau chỉ cần thêm một dòng mỗi route.
 // Khóa là đoạn đầu của hash; giá trị là module có render(root, ctx, params).
 const routes = {
   '': home,
-  // study: ..., practice: ..., settings: ...
+  study,
+  // practice: ..., settings: ...
 };
 
 const root = document.getElementById('app');
