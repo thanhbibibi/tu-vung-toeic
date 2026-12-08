@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   KEY, createEmptyProgress, loadProgress, saveProgress,
-  recordAnswer, resetProgress, setShared, setLocal,
+  recordAnswer, resetProgress, replaceContents, setShared, setLocal,
 } from '../js/storage.js';
 import { todayKey } from '../js/dates.js';
 
@@ -137,4 +137,13 @@ test('setShared updates updatedAt; setLocal patches local only', () => {
   setLocal(p, { rate: 1.2 });
   assert.equal(p.local.rate, 1.2);
   assert.equal(p.local.voice, 'en-US');
+});
+
+test('replaceContents keeps object identity and drops stale keys', () => {
+  const target = { a: 1, stale: true, words: { x: 1 } };
+  const ref = target;
+  const out = replaceContents(target, { a: 2, b: 3 });
+  assert.equal(out, ref);
+  assert.deepEqual(target, { a: 2, b: 3 });
+  assert.ok(!('stale' in target));
 });

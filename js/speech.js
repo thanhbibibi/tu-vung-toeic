@@ -19,6 +19,7 @@ export function createSpeech(getSettings) {
   else synth.onvoiceschanged = load;
 
   function voicesFor(lang) {
+    if (!voices.length) load();
     const want = norm(lang);
     return voices.filter((v) => norm(v.lang) === want);
   }
@@ -32,6 +33,7 @@ export function createSpeech(getSettings) {
 
   function speak(text) {
     if (!text) return;
+    if (!voices.length) load();
     const { voice, rate } = getSettings() || {};
     const lang = voice || 'en-US';
     try {

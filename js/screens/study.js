@@ -30,6 +30,8 @@ export function render(root, ctx, params = []) {
   );
   const ids = more ? fresh : [...reviews, ...fresh];
   const freshSet = new Set(fresh);
+  // Để Back/tải lại không tạo thêm 5 từ mới nữa (replaceState không bắn hashchange).
+  if (more) history.replaceState(null, '', '#/study');
 
   const screen = el('div', 'screen study');
   root.replaceChildren(screen);

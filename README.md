@@ -105,3 +105,6 @@ Nếu test báo lỗi, đọc thông báo để biết từ nào sai `id` hoặc
 - Chưa cài lên màn hình chính của iPhone như một ứng dụng.
 - Chưa đồng bộ giữa các thiết bị.
 - Tiến độ học lưu riêng trong từng trình duyệt. Dùng trình duyệt hoặc thiết bị khác thì tiến độ bắt đầu lại từ đầu, và xóa dữ liệu trang web của trình duyệt sẽ làm mất tiến độ.
+- Tiến độ gắn với đúng địa chỉ trang: luôn mở cùng một địa chỉ (cùng tên `.local` và cùng cổng); `localhost` và `127.0.0.1` được tính là hai địa chỉ khác nhau.
+- Đừng dùng tab Duyệt web riêng tư (Private): đóng tab là mất tiến độ.
+- Khi app chuyển lên GitHub Pages (giai đoạn 2), tiến độ sẽ được mang sang bằng chức năng xuất/nhập.

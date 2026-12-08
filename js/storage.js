@@ -60,6 +60,13 @@ export function loadProgress(store = globalThis.localStorage) {
   return { progress: fillDefaults(parsed), notice: null };
 }
 
+// Thay nội dung của target bằng source nhưng giữ nguyên chính object target
+// (các màn hình giữ tham chiếu tới ctx.progress).
+export function replaceContents(target, source) {
+  for (const k of Object.keys(target)) delete target[k];
+  return Object.assign(target, source);
+}
+
 export function saveProgress(progress, store = globalThis.localStorage) {
   try {
     store.setItem(KEY, JSON.stringify(progress));

@@ -1,5 +1,5 @@
 import { loadDeck } from './data.js';
-import { loadProgress, saveProgress } from './storage.js';
+import { KEY, loadProgress, saveProgress, replaceContents } from './storage.js';
 import { createSpeech } from './speech.js';
 import * as home from './screens/home.js';
 import * as study from './screens/study.js';
@@ -92,5 +92,25 @@ async function start() {
   try { navigator.storage?.persist?.()?.catch?.(() => {}); } catch (e) { /* bỏ qua */ }
 }
 
+// Tab/trang khác có thể đã ghi tiến độ mới hơn: nạp lại vào đúng object cũ
+// để lần lưu kế tiếp không ghi đè dữ liệu mới bằng bản cũ trong bộ nhớ.
+// Phiên học/luyện đang chạy thì giữ nguyên (render lại sẽ mất hàng đợi);
+// mỗi câu trả lời đã được lưu ngay nên chỉ cần object được làm mới.
+function refreshProgress() {
+  if (!ctx) return;
+  const { progress, notice } = loadProgress(localStorage);
+  replaceContents(ctx.progress, progress);
+  if (notice) toast(notice);
+  const [name = ''] = parse();
+  if (name === '' || name === 'settings' || !routes[name]) route();
+}
+
 window.addEventListener('hashchange', route);
+window.addEventListener('storage', (e) => {
+  if (e.key === KEY || e.key === null) refreshProgress();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') refreshProgress();
+});
+window.addEventListener('pageshow', refreshProgress);
 start();

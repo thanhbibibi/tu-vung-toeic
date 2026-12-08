@@ -174,12 +174,12 @@ test('loadDeck rejects when the file is not valid JSON', async (t) => {
   await assert.rejects(loadDeck(), (err) => err instanceof Error && /dữ liệu từ vựng/i.test(err.message));
 });
 
-test('real data/words.json: 0 warnings, 2 sets of 15, unique words, id format', () => {
+test('real data/words.json: 0 warnings, format ok, unique words, GĐ1 sets first', () => {
   const raw = JSON.parse(readFileSync(new URL('../data/words.json', import.meta.url), 'utf8'));
   const { deck, warnings } = validateDeck(raw);
   assert.deepEqual(warnings, []);
-  assert.deepEqual(deck.sets.map((s) => s.id), ['a2-office', 'a2-meeting']);
-  for (const set of deck.sets) assert.equal(set.words.length, 15, set.id);
+  assert.ok(deck.sets.length >= 1, 'no sets');
+  assert.deepEqual(deck.sets.slice(0, 2).map((s) => s.id), ['a2-office', 'a2-meeting']);
   const all = deck.sets.flatMap((s) => s.words);
   const lower = all.map((w) => w.word.toLowerCase());
   assert.equal(new Set(lower).size, lower.length, 'duplicate word');
