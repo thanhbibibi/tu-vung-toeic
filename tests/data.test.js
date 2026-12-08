@@ -189,3 +189,30 @@ test('real data/words.json: 0 warnings, format ok, unique words, GĐ1 sets first
     }
   }
 });
+
+const realDeck = () => validateDeck(JSON.parse(readFileSync(new URL('../data/words.json', import.meta.url), 'utf8'))).deck;
+
+test('real words.json: round-1 A2 and B1 sets exist with 15 words each', () => {
+  const byId = new Map(realDeck().sets.map((s) => [s.id, s]));
+  const topics = ['office', 'meeting', 'shopping', 'travel', 'food', 'home', 'health', 'general'];
+  for (const level of ['A2', 'B1']) {
+    for (const topic of topics) {
+      const id = `${level.toLowerCase()}-${topic}`;
+      const set = byId.get(id);
+      assert.ok(set, `missing set ${id}`);
+      assert.equal(set.words.length, 15, `${id} word count`);
+      assert.equal(set.level, level, `${id} level`);
+    }
+  }
+});
+
+test('real words.json: a set whose id starts with a1-/a2-/b1-/b2- has that level', () => {
+  let checked = 0;
+  for (const set of realDeck().sets) {
+    const m = /^(a1|a2|b1|b2)-/.exec(set.id);
+    if (!m) continue;
+    assert.equal(set.level, m[1].toUpperCase(), set.id);
+    checked++;
+  }
+  assert.ok(checked > 0, 'no level-prefixed sets');
+});
