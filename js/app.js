@@ -3,13 +3,16 @@ import { loadProgress, saveProgress } from './storage.js';
 import { createSpeech } from './speech.js';
 import * as home from './screens/home.js';
 import * as study from './screens/study.js';
+import * as practice from './screens/practice.js';
+import * as settings from './screens/settings.js';
 
 // Bảng route: các giai đoạn sau chỉ cần thêm một dòng mỗi route.
 // Khóa là đoạn đầu của hash; giá trị là module có render(root, ctx, params).
 const routes = {
   '': home,
   study,
-  // practice: ..., settings: ...
+  practice,
+  settings,
 };
 
 const root = document.getElementById('app');
