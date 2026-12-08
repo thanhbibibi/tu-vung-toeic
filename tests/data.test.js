@@ -206,6 +206,23 @@ test('real words.json: round-1 A2 and B1 sets exist with 15 words each', () => {
   }
 });
 
+test('real words.json: round-1 A1 sets exist with 15 words each', () => {
+  const byId = new Map(realDeck().sets.map((s) => [s.id, s]));
+  const expected = [
+    ['a1-office', 'Văn phòng & công việc'], ['a1-meeting', 'Họp & giao tiếp'],
+    ['a1-shopping', 'Mua sắm & tiền bạc'], ['a1-travel', 'Đi lại & du lịch'],
+    ['a1-food', 'Ăn uống & nhà hàng'], ['a1-home', 'Nhà cửa & đời sống'],
+    ['a1-health', 'Sức khỏe & thời gian'], ['a1-general', 'Tổng hợp'],
+  ];
+  for (const [id, name] of expected) {
+    const set = byId.get(id);
+    assert.ok(set, `missing set ${id}`);
+    assert.equal(set.name, name, `${id} name`);
+    assert.equal(set.words.length, 15, `${id} word count`);
+    assert.equal(set.level, 'A1', `${id} level`);
+  }
+});
+
 test('real words.json: a set whose id starts with a1-/a2-/b1-/b2- has that level', () => {
   let checked = 0;
   for (const set of realDeck().sets) {

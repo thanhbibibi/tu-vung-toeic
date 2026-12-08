@@ -2272,6 +2272,1142 @@
           "exampleVi": "Chúng tôi sẽ trả lời email của bạn trong vòng 24 giờ."
         }
       ]
+    },
+    {
+      "id": "a1-office",
+      "name": "Văn phòng & công việc",
+      "level": "A1",
+      "words": [
+        {
+          "id": "a1-office-office",
+          "word": "office",
+          "ipa": "/ˈɑːfɪs/",
+          "pos": "noun",
+          "meaning": "văn phòng",
+          "example": "The office is closed on Sundays.",
+          "exampleVi": "Văn phòng đóng cửa vào Chủ nhật."
+        },
+        {
+          "id": "a1-office-desk",
+          "word": "desk",
+          "ipa": "/desk/",
+          "pos": "noun",
+          "meaning": "bàn làm việc; quầy (lễ tân, thông tin)",
+          "example": "Please leave the documents on my desk.",
+          "exampleVi": "Vui lòng để tài liệu trên bàn làm việc của tôi."
+        },
+        {
+          "id": "a1-office-computer",
+          "word": "computer",
+          "ipa": "/kəmˈpjuːtər/",
+          "pos": "noun",
+          "meaning": "máy tính",
+          "example": "My computer is very slow this morning.",
+          "exampleVi": "Sáng nay máy tính của tôi chạy rất chậm."
+        },
+        {
+          "id": "a1-office-paper",
+          "word": "paper",
+          "ipa": "/ˈpeɪpər/",
+          "pos": "noun",
+          "meaning": "giấy; tờ báo",
+          "example": "The printer is out of paper again.",
+          "exampleVi": "Máy in lại hết giấy rồi."
+        },
+        {
+          "id": "a1-office-job",
+          "word": "job",
+          "ipa": "/dʒɑːb/",
+          "pos": "noun",
+          "meaning": "công việc, việc làm",
+          "example": "She started a new job at a bank last month.",
+          "exampleVi": "Tháng trước cô ấy bắt đầu công việc mới ở một ngân hàng."
+        },
+        {
+          "id": "a1-office-work",
+          "word": "work",
+          "ipa": "/wɜːrk/",
+          "pos": "verb",
+          "meaning": "làm việc; hoạt động, chạy (máy móc)",
+          "example": "Many people work from home on Fridays.",
+          "exampleVi": "Nhiều người làm việc tại nhà vào các ngày thứ Sáu."
+        },
+        {
+          "id": "a1-office-company",
+          "word": "company",
+          "ipa": "/ˈkʌmpəni/",
+          "pos": "noun",
+          "meaning": "công ty",
+          "example": "Her company makes phones and computers.",
+          "exampleVi": "Công ty của cô ấy sản xuất điện thoại và máy tính."
+        },
+        {
+          "id": "a1-office-business",
+          "word": "business",
+          "ipa": "/ˈbɪznəs/",
+          "pos": "noun",
+          "meaning": "doanh nghiệp, cơ sở kinh doanh; việc kinh doanh",
+          "example": "Mr. Hai plans to start his own business next year.",
+          "exampleVi": "Ông Hải dự định tự mở doanh nghiệp riêng vào năm sau."
+        },
+        {
+          "id": "a1-office-team",
+          "word": "team",
+          "ipa": "/tiːm/",
+          "pos": "noun",
+          "meaning": "nhóm, đội",
+          "example": "Our team has a meeting every Monday morning.",
+          "exampleVi": "Nhóm chúng tôi họp vào mỗi sáng thứ Hai."
+        },
+        {
+          "id": "a1-office-project",
+          "word": "project",
+          "ipa": "/ˈprɑːdʒekt/",
+          "pos": "noun",
+          "meaning": "dự án",
+          "example": "The new project will start next month.",
+          "exampleVi": "Dự án mới sẽ bắt đầu vào tháng sau."
+        },
+        {
+          "id": "a1-office-report",
+          "word": "report",
+          "ipa": "/rɪˈpɔːrt/",
+          "pos": "noun",
+          "meaning": "bản báo cáo",
+          "example": "Please send me the sales report before lunch.",
+          "exampleVi": "Vui lòng gửi cho tôi bản báo cáo doanh số trước giờ ăn trưa."
+        },
+        {
+          "id": "a1-office-interview",
+          "word": "interview",
+          "ipa": "/ˈɪntərvjuː/",
+          "pos": "noun",
+          "meaning": "buổi phỏng vấn (xin việc); cuộc phỏng vấn",
+          "example": "I have a job interview tomorrow at 10 a.m.",
+          "exampleVi": "Tôi có buổi phỏng vấn xin việc lúc 10 giờ sáng mai."
+        },
+        {
+          "id": "a1-office-busy",
+          "word": "busy",
+          "ipa": "/ˈbɪzi/",
+          "pos": "adjective",
+          "meaning": "bận, bận rộn; đông đúc, nhộn nhịp (đường phố)",
+          "example": "I am very busy with work this week.",
+          "exampleVi": "Tuần này tôi rất bận việc."
+        },
+        {
+          "id": "a1-office-finish",
+          "word": "finish",
+          "ipa": "/ˈfɪnɪʃ/",
+          "pos": "verb",
+          "meaning": "làm xong, hoàn thành; kết thúc",
+          "example": "I will finish the report before I go home.",
+          "exampleVi": "Tôi sẽ làm xong bản báo cáo trước khi về nhà."
+        },
+        {
+          "id": "a1-office-skill",
+          "word": "skill",
+          "ipa": "/skɪl/",
+          "pos": "noun",
+          "meaning": "kỹ năng",
+          "example": "Speaking English is a very useful skill at work.",
+          "exampleVi": "Nói tiếng Anh là một kỹ năng rất hữu ích trong công việc."
+        }
+      ]
+    },
+    {
+      "id": "a1-meeting",
+      "name": "Họp & giao tiếp",
+      "level": "A1",
+      "words": [
+        {
+          "id": "a1-meeting-meeting",
+          "word": "meeting",
+          "ipa": "/ˈmiːtɪŋ/",
+          "pos": "noun",
+          "meaning": "cuộc họp; cuộc gặp",
+          "example": "The meeting will start at 9 a.m. in Room 2.",
+          "exampleVi": "Cuộc họp sẽ bắt đầu lúc 9 giờ sáng tại phòng 2."
+        },
+        {
+          "id": "a1-meeting-discuss",
+          "word": "discuss",
+          "ipa": "/dɪˈskʌs/",
+          "pos": "verb",
+          "meaning": "thảo luận, bàn bạc",
+          "example": "Let's discuss this problem after lunch.",
+          "exampleVi": "Chúng ta bàn về vấn đề này sau bữa trưa nhé."
+        },
+        {
+          "id": "a1-meeting-explain",
+          "word": "explain",
+          "ipa": "/ɪkˈspleɪn/",
+          "pos": "verb",
+          "meaning": "giải thích",
+          "example": "Can you explain the new rules to the team?",
+          "exampleVi": "Anh giải thích các quy định mới cho cả nhóm được không?"
+        },
+        {
+          "id": "a1-meeting-answer",
+          "word": "answer",
+          "ipa": "/ˈænsər/",
+          "pos": "verb",
+          "meaning": "trả lời; nghe (điện thoại)",
+          "example": "Please answer all the questions on this form.",
+          "exampleVi": "Vui lòng trả lời tất cả các câu hỏi trong mẫu đơn này."
+        },
+        {
+          "id": "a1-meeting-question",
+          "word": "question",
+          "ipa": "/ˈkwestʃən/",
+          "pos": "noun",
+          "meaning": "câu hỏi; vấn đề",
+          "example": "Does anyone have a question about the new schedule?",
+          "exampleVi": "Có ai có câu hỏi gì về lịch làm việc mới không?"
+        },
+        {
+          "id": "a1-meeting-message",
+          "word": "message",
+          "ipa": "/ˈmesɪdʒ/",
+          "pos": "noun",
+          "meaning": "lời nhắn, tin nhắn",
+          "example": "Would you like to leave a message for Mr. Kim?",
+          "exampleVi": "Anh có muốn để lại lời nhắn cho ông Kim không?"
+        },
+        {
+          "id": "a1-meeting-email",
+          "word": "email",
+          "ipa": "/ˈiːmeɪl/",
+          "pos": "noun",
+          "meaning": "thư điện tử, email",
+          "example": "I will send you an email after the meeting.",
+          "exampleVi": "Tôi sẽ gửi email cho anh sau cuộc họp."
+        },
+        {
+          "id": "a1-meeting-call",
+          "word": "call",
+          "ipa": "/kɔːl/",
+          "pos": "verb",
+          "meaning": "gọi điện (cho ai); gọi (tên)",
+          "example": "Please call me when you arrive at the office.",
+          "exampleVi": "Khi nào đến văn phòng thì gọi cho tôi nhé."
+        },
+        {
+          "id": "a1-meeting-idea",
+          "word": "idea",
+          "ipa": "/aɪˈdiːə/",
+          "pos": "noun",
+          "meaning": "ý tưởng; ý kiến",
+          "example": "Everyone on the team liked her idea.",
+          "exampleVi": "Cả nhóm đều thích ý tưởng của cô ấy."
+        },
+        {
+          "id": "a1-meeting-opinion",
+          "word": "opinion",
+          "ipa": "/əˈpɪnjən/",
+          "pos": "noun",
+          "meaning": "ý kiến, quan điểm",
+          "example": "What is your opinion of the new office?",
+          "exampleVi": "Bạn có ý kiến gì về văn phòng mới không?"
+        },
+        {
+          "id": "a1-meeting-agree",
+          "word": "agree",
+          "ipa": "/əˈɡriː/",
+          "pos": "verb",
+          "meaning": "đồng ý, tán thành",
+          "example": "We all agree that the price is too high.",
+          "exampleVi": "Tất cả chúng tôi đều đồng ý rằng giá quá cao."
+        },
+        {
+          "id": "a1-meeting-understand",
+          "word": "understand",
+          "ipa": "/ˌʌndərˈstænd/",
+          "pos": "verb",
+          "meaning": "hiểu",
+          "example": "I don't understand this part of the report.",
+          "exampleVi": "Tôi không hiểu phần này của bản báo cáo."
+        },
+        {
+          "id": "a1-meeting-introduce",
+          "word": "introduce",
+          "ipa": "/ˌɪntrəˈduːs/",
+          "pos": "verb",
+          "meaning": "giới thiệu",
+          "example": "Let me introduce our new sales manager, Ms. Lan.",
+          "exampleVi": "Xin giới thiệu chị Lan, quản lý kinh doanh mới của chúng ta."
+        },
+        {
+          "id": "a1-meeting-information",
+          "word": "information",
+          "ipa": "/ˌɪnfərˈmeɪʃn/",
+          "pos": "noun",
+          "meaning": "thông tin",
+          "example": "For more information, please visit our website.",
+          "exampleVi": "Để biết thêm thông tin, vui lòng truy cập trang web của chúng tôi."
+        },
+        {
+          "id": "a1-meeting-plan",
+          "word": "plan",
+          "ipa": "/plæn/",
+          "pos": "noun",
+          "meaning": "kế hoạch",
+          "example": "Our plan is to open a new shop next year.",
+          "exampleVi": "Kế hoạch của chúng tôi là mở một cửa hàng mới vào năm sau."
+        }
+      ]
+    },
+    {
+      "id": "a1-shopping",
+      "name": "Mua sắm & tiền bạc",
+      "level": "A1",
+      "words": [
+        {
+          "id": "a1-shopping-shop",
+          "word": "shop",
+          "ipa": "/ʃɑːp/",
+          "pos": "noun",
+          "meaning": "cửa hàng, tiệm",
+          "example": "The shop opens at 9 a.m. every day.",
+          "exampleVi": "Cửa hàng mở cửa lúc 9 giờ sáng hằng ngày."
+        },
+        {
+          "id": "a1-shopping-buy",
+          "word": "buy",
+          "ipa": "/baɪ/",
+          "pos": "verb",
+          "meaning": "mua",
+          "example": "I want to buy a new phone for my mother.",
+          "exampleVi": "Tôi muốn mua một chiếc điện thoại mới cho mẹ."
+        },
+        {
+          "id": "a1-shopping-sell",
+          "word": "sell",
+          "ipa": "/sel/",
+          "pos": "verb",
+          "meaning": "bán",
+          "example": "Do you sell printer paper here?",
+          "exampleVi": "Ở đây có bán giấy in không ạ?"
+        },
+        {
+          "id": "a1-shopping-pay",
+          "word": "pay",
+          "ipa": "/peɪ/",
+          "pos": "verb",
+          "meaning": "trả tiền, thanh toán",
+          "example": "Can I pay for these shoes in cash?",
+          "exampleVi": "Tôi trả tiền đôi giày này bằng tiền mặt được không?"
+        },
+        {
+          "id": "a1-shopping-price",
+          "word": "price",
+          "ipa": "/praɪs/",
+          "pos": "noun",
+          "meaning": "giá, giá cả",
+          "example": "The price of this jacket is fifty dollars.",
+          "exampleVi": "Chiếc áo khoác này giá năm mươi đô la."
+        },
+        {
+          "id": "a1-shopping-cost",
+          "word": "cost",
+          "ipa": "/kɔːst/",
+          "pos": "verb",
+          "meaning": "có giá là, tốn (tiền)",
+          "example": "How much does this bag cost?",
+          "exampleVi": "Cái túi này giá bao nhiêu?"
+        },
+        {
+          "id": "a1-shopping-money",
+          "word": "money",
+          "ipa": "/ˈmʌni/",
+          "pos": "noun",
+          "meaning": "tiền",
+          "example": "You can save money by shopping online.",
+          "exampleVi": "Bạn có thể tiết kiệm tiền bằng cách mua sắm trực tuyến."
+        },
+        {
+          "id": "a1-shopping-cheap",
+          "word": "cheap",
+          "ipa": "/tʃiːp/",
+          "pos": "adjective",
+          "meaning": "rẻ",
+          "example": "The food at this market is cheap and good.",
+          "exampleVi": "Đồ ăn ở chợ này vừa rẻ vừa ngon."
+        },
+        {
+          "id": "a1-shopping-expensive",
+          "word": "expensive",
+          "ipa": "/ɪkˈspensɪv/",
+          "pos": "adjective",
+          "meaning": "đắt, đắt tiền",
+          "example": "This watch is nice, but it's too expensive.",
+          "exampleVi": "Chiếc đồng hồ này đẹp nhưng đắt quá."
+        },
+        {
+          "id": "a1-shopping-bill",
+          "word": "bill",
+          "ipa": "/bɪl/",
+          "pos": "noun",
+          "meaning": "hóa đơn (điện, nước, điện thoại...); tờ tiền giấy",
+          "example": "I need to pay the phone bill today.",
+          "exampleVi": "Hôm nay tôi phải thanh toán hóa đơn điện thoại."
+        },
+        {
+          "id": "a1-shopping-card",
+          "word": "card",
+          "ipa": "/kɑːrd/",
+          "pos": "noun",
+          "meaning": "thẻ (ngân hàng, tín dụng...); tấm thiệp; danh thiếp",
+          "example": "I left my bank card at home.",
+          "exampleVi": "Tôi để quên thẻ ngân hàng ở nhà."
+        },
+        {
+          "id": "a1-shopping-customer",
+          "word": "customer",
+          "ipa": "/ˈkʌstəmər/",
+          "pos": "noun",
+          "meaning": "khách hàng",
+          "example": "The shop gives every customer a free bag.",
+          "exampleVi": "Cửa hàng tặng mỗi khách hàng một chiếc túi miễn phí."
+        },
+        {
+          "id": "a1-shopping-supermarket",
+          "word": "supermarket",
+          "ipa": "/ˈsuːpərmɑːrkɪt/",
+          "pos": "noun",
+          "meaning": "siêu thị",
+          "example": "I buy fruit at the supermarket near my house.",
+          "exampleVi": "Tôi mua trái cây ở siêu thị gần nhà."
+        },
+        {
+          "id": "a1-shopping-spend",
+          "word": "spend",
+          "ipa": "/spend/",
+          "pos": "verb",
+          "meaning": "tiêu (tiền); dành (thời gian)",
+          "example": "Don't spend too much money on clothes.",
+          "exampleVi": "Đừng tiêu quá nhiều tiền vào quần áo."
+        },
+        {
+          "id": "a1-shopping-product",
+          "word": "product",
+          "ipa": "/ˈprɑːdʌkt/",
+          "pos": "noun",
+          "meaning": "sản phẩm",
+          "example": "This new product is very popular with young people.",
+          "exampleVi": "Sản phẩm mới này rất được giới trẻ ưa chuộng."
+        }
+      ]
+    },
+    {
+      "id": "a1-travel",
+      "name": "Đi lại & du lịch",
+      "level": "A1",
+      "words": [
+        {
+          "id": "a1-travel-travel",
+          "word": "travel",
+          "ipa": "/ˈtrævl/",
+          "pos": "verb",
+          "meaning": "đi (xa), đi lại; đi du lịch",
+          "example": "I often travel to Hanoi for work.",
+          "exampleVi": "Tôi thường đi Hà Nội công tác."
+        },
+        {
+          "id": "a1-travel-trip",
+          "word": "trip",
+          "ipa": "/trɪp/",
+          "pos": "noun",
+          "meaning": "chuyến đi",
+          "example": "How was your business trip to Singapore?",
+          "exampleVi": "Chuyến công tác Singapore của anh thế nào?"
+        },
+        {
+          "id": "a1-travel-vacation",
+          "word": "vacation",
+          "ipa": "/veɪˈkeɪʃn/",
+          "pos": "noun",
+          "meaning": "kỳ nghỉ",
+          "example": "She is on vacation until next Monday.",
+          "exampleVi": "Cô ấy đi nghỉ đến thứ Hai tuần sau."
+        },
+        {
+          "id": "a1-travel-hotel",
+          "word": "hotel",
+          "ipa": "/hoʊˈtel/",
+          "pos": "noun",
+          "meaning": "khách sạn",
+          "example": "Our hotel is near the beach.",
+          "exampleVi": "Khách sạn của chúng tôi ở gần bãi biển."
+        },
+        {
+          "id": "a1-travel-airport",
+          "word": "airport",
+          "ipa": "/ˈerpɔːrt/",
+          "pos": "noun",
+          "meaning": "sân bay",
+          "example": "We need to be at the airport by 6 a.m.",
+          "exampleVi": "Chúng ta cần có mặt ở sân bay trước 6 giờ sáng."
+        },
+        {
+          "id": "a1-travel-flight",
+          "word": "flight",
+          "ipa": "/flaɪt/",
+          "pos": "noun",
+          "meaning": "chuyến bay",
+          "example": "Our flight to Tokyo leaves at 7 p.m.",
+          "exampleVi": "Chuyến bay đi Tokyo của chúng tôi cất cánh lúc 7 giờ tối."
+        },
+        {
+          "id": "a1-travel-passport",
+          "word": "passport",
+          "ipa": "/ˈpæspɔːrt/",
+          "pos": "noun",
+          "meaning": "hộ chiếu",
+          "example": "Please show your passport at the check-in desk.",
+          "exampleVi": "Vui lòng xuất trình hộ chiếu tại quầy làm thủ tục."
+        },
+        {
+          "id": "a1-travel-ticket",
+          "word": "ticket",
+          "ipa": "/ˈtɪkɪt/",
+          "pos": "noun",
+          "meaning": "vé",
+          "example": "I bought a train ticket to Hue online.",
+          "exampleVi": "Tôi đã mua vé tàu đi Huế qua mạng."
+        },
+        {
+          "id": "a1-travel-station",
+          "word": "station",
+          "ipa": "/ˈsteɪʃn/",
+          "pos": "noun",
+          "meaning": "nhà ga; trạm, bến",
+          "example": "The hotel is a short walk from the station.",
+          "exampleVi": "Từ nhà ga đi bộ một quãng ngắn là tới khách sạn."
+        },
+        {
+          "id": "a1-travel-taxi",
+          "word": "taxi",
+          "ipa": "/ˈtæksi/",
+          "pos": "noun",
+          "meaning": "xe taxi",
+          "example": "We took a taxi from the airport to the hotel.",
+          "exampleVi": "Chúng tôi đi taxi từ sân bay về khách sạn."
+        },
+        {
+          "id": "a1-travel-map",
+          "word": "map",
+          "ipa": "/mæp/",
+          "pos": "noun",
+          "meaning": "bản đồ",
+          "example": "You can get a free map at the front desk.",
+          "exampleVi": "Bạn có thể lấy bản đồ miễn phí ở quầy lễ tân."
+        },
+        {
+          "id": "a1-travel-tourist",
+          "word": "tourist",
+          "ipa": "/ˈtʊrɪst/",
+          "pos": "noun",
+          "meaning": "khách du lịch, du khách",
+          "example": "A tourist asked me the way to the station.",
+          "exampleVi": "Một du khách hỏi tôi đường đến nhà ga."
+        },
+        {
+          "id": "a1-travel-arrive",
+          "word": "arrive",
+          "ipa": "/əˈraɪv/",
+          "pos": "verb",
+          "meaning": "đến, tới nơi",
+          "example": "What time does the train arrive in Da Nang?",
+          "exampleVi": "Mấy giờ thì tàu đến Đà Nẵng?"
+        },
+        {
+          "id": "a1-travel-traffic",
+          "word": "traffic",
+          "ipa": "/ˈtræfɪk/",
+          "pos": "noun",
+          "meaning": "giao thông, xe cộ (trên đường)",
+          "example": "I was late because of heavy traffic.",
+          "exampleVi": "Tôi đến muộn vì kẹt xe."
+        },
+        {
+          "id": "a1-travel-visit",
+          "word": "visit",
+          "ipa": "/ˈvɪzɪt/",
+          "pos": "verb",
+          "meaning": "đến thăm, tham quan; thăm (ai)",
+          "example": "Many people visit Hoi An every year.",
+          "exampleVi": "Hằng năm có rất nhiều người đến thăm Hội An."
+        }
+      ]
+    },
+    {
+      "id": "a1-food",
+      "name": "Ăn uống & nhà hàng",
+      "level": "A1",
+      "words": [
+        {
+          "id": "a1-food-restaurant",
+          "word": "restaurant",
+          "ipa": "/ˈrestərɑːnt/",
+          "pos": "noun",
+          "meaning": "nhà hàng",
+          "example": "There is a good restaurant across the street.",
+          "exampleVi": "Bên kia đường có một nhà hàng ngon."
+        },
+        {
+          "id": "a1-food-menu",
+          "word": "menu",
+          "ipa": "/ˈmenjuː/",
+          "pos": "noun",
+          "meaning": "thực đơn",
+          "example": "Could I see the menu, please?",
+          "exampleVi": "Cho tôi xem thực đơn được không?"
+        },
+        {
+          "id": "a1-food-waiter",
+          "word": "waiter",
+          "ipa": "/ˈweɪtər/",
+          "pos": "noun",
+          "meaning": "người phục vụ, bồi bàn (nam)",
+          "example": "The waiter brought us some water and bread.",
+          "exampleVi": "Người phục vụ mang cho chúng tôi ít nước và bánh mì."
+        },
+        {
+          "id": "a1-food-meal",
+          "word": "meal",
+          "ipa": "/miːl/",
+          "pos": "noun",
+          "meaning": "bữa ăn",
+          "example": "We had a wonderful meal at that restaurant.",
+          "exampleVi": "Chúng tôi đã có một bữa ăn tuyệt vời ở nhà hàng đó."
+        },
+        {
+          "id": "a1-food-breakfast",
+          "word": "breakfast",
+          "ipa": "/ˈbrekfəst/",
+          "pos": "noun",
+          "meaning": "bữa sáng",
+          "example": "Breakfast is served from 6 to 10 a.m.",
+          "exampleVi": "Bữa sáng được phục vụ từ 6 đến 10 giờ sáng."
+        },
+        {
+          "id": "a1-food-lunch",
+          "word": "lunch",
+          "ipa": "/lʌntʃ/",
+          "pos": "noun",
+          "meaning": "bữa trưa",
+          "example": "Would you like to have lunch with us today?",
+          "exampleVi": "Hôm nay anh có muốn đi ăn trưa cùng chúng tôi không?"
+        },
+        {
+          "id": "a1-food-dinner",
+          "word": "dinner",
+          "ipa": "/ˈdɪnər/",
+          "pos": "noun",
+          "meaning": "bữa tối",
+          "example": "The company dinner will be at 7 p.m. on Friday.",
+          "exampleVi": "Bữa tối của công ty sẽ diễn ra lúc 7 giờ tối thứ Sáu."
+        },
+        {
+          "id": "a1-food-order",
+          "word": "order",
+          "ipa": "/ˈɔːrdər/",
+          "pos": "verb",
+          "meaning": "gọi (món); đặt (hàng)",
+          "example": "Are you ready to order, sir?",
+          "exampleVi": "Anh gọi món được chưa ạ?"
+        },
+        {
+          "id": "a1-food-cook",
+          "word": "cook",
+          "ipa": "/kʊk/",
+          "pos": "verb",
+          "meaning": "nấu, nấu ăn",
+          "example": "My husband likes to cook for the whole family.",
+          "exampleVi": "Chồng tôi thích nấu ăn cho cả nhà."
+        },
+        {
+          "id": "a1-food-delicious",
+          "word": "delicious",
+          "ipa": "/dɪˈlɪʃəs/",
+          "pos": "adjective",
+          "meaning": "ngon",
+          "example": "The soup at this cafe is delicious.",
+          "exampleVi": "Món súp ở quán này rất ngon."
+        },
+        {
+          "id": "a1-food-hungry",
+          "word": "hungry",
+          "ipa": "/ˈhʌŋɡri/",
+          "pos": "adjective",
+          "meaning": "đói",
+          "example": "I'm very hungry because I didn't have breakfast.",
+          "exampleVi": "Tôi đói lắm vì chưa ăn sáng."
+        },
+        {
+          "id": "a1-food-dish",
+          "word": "dish",
+          "ipa": "/dɪʃ/",
+          "pos": "noun",
+          "meaning": "món ăn; cái đĩa",
+          "example": "Pho is a popular dish in Vietnam.",
+          "exampleVi": "Phở là một món ăn phổ biến ở Việt Nam."
+        },
+        {
+          "id": "a1-food-vegetable",
+          "word": "vegetable",
+          "ipa": "/ˈvedʒtəbl/",
+          "pos": "noun",
+          "meaning": "rau, rau củ",
+          "example": "Which vegetable would you like with your fish?",
+          "exampleVi": "Anh muốn ăn kèm loại rau nào với món cá?"
+        },
+        {
+          "id": "a1-food-coffee",
+          "word": "coffee",
+          "ipa": "/ˈkɔːfi/",
+          "pos": "noun",
+          "meaning": "cà phê",
+          "example": "Would you like a cup of coffee?",
+          "exampleVi": "Anh có muốn uống một tách cà phê không?"
+        },
+        {
+          "id": "a1-food-drink",
+          "word": "drink",
+          "ipa": "/drɪŋk/",
+          "pos": "verb",
+          "meaning": "uống",
+          "example": "What would you like to drink?",
+          "exampleVi": "Anh muốn uống gì ạ?"
+        }
+      ]
+    },
+    {
+      "id": "a1-home",
+      "name": "Nhà cửa & đời sống",
+      "level": "A1",
+      "words": [
+        {
+          "id": "a1-home-apartment",
+          "word": "apartment",
+          "ipa": "/əˈpɑːrtmənt/",
+          "pos": "noun",
+          "meaning": "căn hộ",
+          "example": "We rent a small apartment near the city center.",
+          "exampleVi": "Chúng tôi thuê một căn hộ nhỏ gần trung tâm thành phố."
+        },
+        {
+          "id": "a1-home-building",
+          "word": "building",
+          "ipa": "/ˈbɪldɪŋ/",
+          "pos": "noun",
+          "meaning": "tòa nhà",
+          "example": "Our building has a gym on the top floor.",
+          "exampleVi": "Tòa nhà của chúng tôi có phòng tập thể dục ở tầng trên cùng."
+        },
+        {
+          "id": "a1-home-kitchen",
+          "word": "kitchen",
+          "ipa": "/ˈkɪtʃɪn/",
+          "pos": "noun",
+          "meaning": "nhà bếp",
+          "example": "We usually eat dinner in the kitchen.",
+          "exampleVi": "Chúng tôi thường ăn tối trong bếp."
+        },
+        {
+          "id": "a1-home-bedroom",
+          "word": "bedroom",
+          "ipa": "/ˈbedruːm/",
+          "pos": "noun",
+          "meaning": "phòng ngủ",
+          "example": "This apartment has one bedroom and a large kitchen.",
+          "exampleVi": "Căn hộ này có một phòng ngủ và một nhà bếp rộng."
+        },
+        {
+          "id": "a1-home-bathroom",
+          "word": "bathroom",
+          "ipa": "/ˈbæθruːm/",
+          "pos": "noun",
+          "meaning": "nhà vệ sinh; phòng tắm",
+          "example": "Excuse me, where is the bathroom?",
+          "exampleVi": "Xin lỗi, nhà vệ sinh ở đâu ạ?"
+        },
+        {
+          "id": "a1-home-floor",
+          "word": "floor",
+          "ipa": "/flɔːr/",
+          "pos": "noun",
+          "meaning": "tầng (nhà); sàn nhà",
+          "example": "My family lives on the second floor.",
+          "exampleVi": "Gia đình tôi sống ở tầng hai."
+        },
+        {
+          "id": "a1-home-window",
+          "word": "window",
+          "ipa": "/ˈwɪndoʊ/",
+          "pos": "noun",
+          "meaning": "cửa sổ",
+          "example": "It's cold, so please close the window.",
+          "exampleVi": "Trời lạnh, bạn đóng cửa sổ lại giúp nhé."
+        },
+        {
+          "id": "a1-home-key",
+          "word": "key",
+          "ipa": "/kiː/",
+          "pos": "noun",
+          "meaning": "chìa khóa",
+          "example": "I can't find my car key.",
+          "exampleVi": "Tôi không tìm thấy chìa khóa xe."
+        },
+        {
+          "id": "a1-home-light",
+          "word": "light",
+          "ipa": "/laɪt/",
+          "pos": "noun",
+          "meaning": "đèn; ánh sáng",
+          "example": "Please turn off the light when you leave.",
+          "exampleVi": "Khi ra ngoài nhớ tắt đèn nhé."
+        },
+        {
+          "id": "a1-home-garden",
+          "word": "garden",
+          "ipa": "/ˈɡɑːrdn/",
+          "pos": "noun",
+          "meaning": "vườn",
+          "example": "Our house has a small garden with flowers.",
+          "exampleVi": "Nhà chúng tôi có một khu vườn nhỏ trồng hoa."
+        },
+        {
+          "id": "a1-home-clean",
+          "word": "clean",
+          "ipa": "/kliːn/",
+          "pos": "verb",
+          "meaning": "dọn dẹp, lau chùi, làm sạch",
+          "example": "I clean the house every Saturday morning.",
+          "exampleVi": "Sáng thứ Bảy nào tôi cũng dọn dẹp nhà cửa."
+        },
+        {
+          "id": "a1-home-wash",
+          "word": "wash",
+          "ipa": "/wɑːʃ/",
+          "pos": "verb",
+          "meaning": "rửa; giặt",
+          "example": "Please wash your hands before dinner.",
+          "exampleVi": "Hãy rửa tay trước bữa tối."
+        },
+        {
+          "id": "a1-home-live",
+          "word": "live",
+          "ipa": "/lɪv/",
+          "pos": "verb",
+          "meaning": "sống, ở",
+          "example": "I live with my parents in Ho Chi Minh City.",
+          "exampleVi": "Tôi sống cùng bố mẹ ở Thành phố Hồ Chí Minh."
+        },
+        {
+          "id": "a1-home-move",
+          "word": "move",
+          "ipa": "/muːv/",
+          "pos": "verb",
+          "meaning": "chuyển (nhà, chỗ ở); di chuyển",
+          "example": "We will move to a new apartment next month.",
+          "exampleVi": "Tháng sau chúng tôi sẽ chuyển đến một căn hộ mới."
+        },
+        {
+          "id": "a1-home-quiet",
+          "word": "quiet",
+          "ipa": "/ˈkwaɪət/",
+          "pos": "adjective",
+          "meaning": "yên tĩnh",
+          "example": "This street is very quiet at night.",
+          "exampleVi": "Con phố này rất yên tĩnh vào ban đêm."
+        }
+      ]
+    },
+    {
+      "id": "a1-health",
+      "name": "Sức khỏe & thời gian",
+      "level": "A1",
+      "words": [
+        {
+          "id": "a1-health-doctor",
+          "word": "doctor",
+          "ipa": "/ˈdɑːktər/",
+          "pos": "noun",
+          "meaning": "bác sĩ",
+          "example": "You should see a doctor about your headache.",
+          "exampleVi": "Bạn bị đau đầu thì nên đi khám bác sĩ."
+        },
+        {
+          "id": "a1-health-hospital",
+          "word": "hospital",
+          "ipa": "/ˈhɑːspɪtl/",
+          "pos": "noun",
+          "meaning": "bệnh viện",
+          "example": "The new hospital is next to the park.",
+          "exampleVi": "Bệnh viện mới nằm cạnh công viên."
+        },
+        {
+          "id": "a1-health-nurse",
+          "word": "nurse",
+          "ipa": "/nɜːrs/",
+          "pos": "noun",
+          "meaning": "y tá",
+          "example": "The nurse will call your name soon.",
+          "exampleVi": "Lát nữa y tá sẽ gọi tên anh."
+        },
+        {
+          "id": "a1-health-sick",
+          "word": "sick",
+          "ipa": "/sɪk/",
+          "pos": "adjective",
+          "meaning": "ốm, bị bệnh",
+          "example": "Lan is sick, so she can't come to work today.",
+          "exampleVi": "Lan bị ốm nên hôm nay không đi làm được."
+        },
+        {
+          "id": "a1-health-healthy",
+          "word": "healthy",
+          "ipa": "/ˈhelθi/",
+          "pos": "adjective",
+          "meaning": "khỏe mạnh; tốt cho sức khỏe",
+          "example": "Eating fruit every day keeps you healthy.",
+          "exampleVi": "Ăn trái cây mỗi ngày giúp bạn khỏe mạnh."
+        },
+        {
+          "id": "a1-health-tired",
+          "word": "tired",
+          "ipa": "/ˈtaɪərd/",
+          "pos": "adjective",
+          "meaning": "mệt, mệt mỏi",
+          "example": "I always feel tired after a long day at work.",
+          "exampleVi": "Sau một ngày làm việc dài, tôi luôn thấy mệt."
+        },
+        {
+          "id": "a1-health-exercise",
+          "word": "exercise",
+          "ipa": "/ˈeksərsaɪz/",
+          "pos": "noun",
+          "meaning": "sự tập thể dục; bài tập",
+          "example": "Walking is good exercise for people of all ages.",
+          "exampleVi": "Đi bộ là cách tập thể dục tốt cho mọi lứa tuổi."
+        },
+        {
+          "id": "a1-health-sleep",
+          "word": "sleep",
+          "ipa": "/sliːp/",
+          "pos": "verb",
+          "meaning": "ngủ",
+          "example": "Try to sleep for seven or eight hours every night.",
+          "exampleVi": "Hãy cố ngủ đủ bảy đến tám tiếng mỗi đêm."
+        },
+        {
+          "id": "a1-health-hour",
+          "word": "hour",
+          "ipa": "/ˈaʊər/",
+          "pos": "noun",
+          "meaning": "giờ, tiếng (đồng hồ)",
+          "example": "The doctor will see you in about an hour.",
+          "exampleVi": "Khoảng một tiếng nữa bác sĩ sẽ khám cho anh."
+        },
+        {
+          "id": "a1-health-minute",
+          "word": "minute",
+          "ipa": "/ˈmɪnɪt/",
+          "pos": "noun",
+          "meaning": "phút; một lát",
+          "example": "Do you have a minute to talk?",
+          "exampleVi": "Anh có rảnh một phút để nói chuyện không?"
+        },
+        {
+          "id": "a1-health-morning",
+          "word": "morning",
+          "ipa": "/ˈmɔːrnɪŋ/",
+          "pos": "noun",
+          "meaning": "buổi sáng",
+          "example": "I go running every morning before work.",
+          "exampleVi": "Sáng nào tôi cũng chạy bộ trước khi đi làm."
+        },
+        {
+          "id": "a1-health-weekend",
+          "word": "weekend",
+          "ipa": "/ˈwiːkend/",
+          "pos": "noun",
+          "meaning": "cuối tuần",
+          "example": "What did you do last weekend?",
+          "exampleVi": "Cuối tuần trước bạn đã làm gì?"
+        },
+        {
+          "id": "a1-health-early",
+          "word": "early",
+          "ipa": "/ˈɜːrli/",
+          "pos": "adverb",
+          "meaning": "sớm",
+          "example": "Please come early to get a good seat.",
+          "exampleVi": "Hãy đến sớm để có chỗ ngồi tốt."
+        },
+        {
+          "id": "a1-health-late",
+          "word": "late",
+          "ipa": "/leɪt/",
+          "pos": "adjective",
+          "meaning": "muộn, trễ",
+          "example": "Don't be late for the meeting tomorrow.",
+          "exampleVi": "Ngày mai đừng đến họp muộn nhé."
+        },
+        {
+          "id": "a1-health-usually",
+          "word": "usually",
+          "ipa": "/ˈjuːʒuəli/",
+          "pos": "adverb",
+          "meaning": "thường, thường thường",
+          "example": "I usually have lunch at 12:30.",
+          "exampleVi": "Tôi thường ăn trưa lúc 12 giờ 30."
+        }
+      ]
+    },
+    {
+      "id": "a1-general",
+      "name": "Tổng hợp",
+      "level": "A1",
+      "words": [
+        {
+          "id": "a1-general-important",
+          "word": "important",
+          "ipa": "/ɪmˈpɔːrtnt/",
+          "pos": "adjective",
+          "meaning": "quan trọng",
+          "example": "Being on time is very important in this job.",
+          "exampleVi": "Đúng giờ là điều rất quan trọng trong công việc này."
+        },
+        {
+          "id": "a1-general-different",
+          "word": "different",
+          "ipa": "/ˈdɪfrənt/",
+          "pos": "adjective",
+          "meaning": "khác; khác nhau",
+          "example": "Can I try a different size?",
+          "exampleVi": "Tôi thử cỡ khác được không?"
+        },
+        {
+          "id": "a1-general-difficult",
+          "word": "difficult",
+          "ipa": "/ˈdɪfɪkəlt/",
+          "pos": "adjective",
+          "meaning": "khó, khó khăn",
+          "example": "It is difficult to find parking in the city center.",
+          "exampleVi": "Tìm chỗ đỗ xe ở trung tâm thành phố rất khó."
+        },
+        {
+          "id": "a1-general-possible",
+          "word": "possible",
+          "ipa": "/ˈpɑːsəbl/",
+          "pos": "adjective",
+          "meaning": "có thể (làm được, xảy ra)",
+          "example": "Is it possible to change my flight?",
+          "exampleVi": "Tôi có thể đổi chuyến bay được không?"
+        },
+        {
+          "id": "a1-general-ready",
+          "word": "ready",
+          "ipa": "/ˈredi/",
+          "pos": "adjective",
+          "meaning": "sẵn sàng; (đã) xong, có sẵn",
+          "example": "Are you ready for your interview tomorrow?",
+          "exampleVi": "Bạn đã sẵn sàng cho buổi phỏng vấn ngày mai chưa?"
+        },
+        {
+          "id": "a1-general-useful",
+          "word": "useful",
+          "ipa": "/ˈjuːsfl/",
+          "pos": "adjective",
+          "meaning": "hữu ích, có ích",
+          "example": "Thanks, this information is very useful.",
+          "exampleVi": "Cảm ơn, thông tin này rất hữu ích."
+        },
+        {
+          "id": "a1-general-problem",
+          "word": "problem",
+          "ipa": "/ˈprɑːbləm/",
+          "pos": "noun",
+          "meaning": "vấn đề; sự cố, trục trặc",
+          "example": "We had a problem with the printer this morning.",
+          "exampleVi": "Sáng nay chúng tôi gặp vấn đề với máy in."
+        },
+        {
+          "id": "a1-general-help",
+          "word": "help",
+          "ipa": "/help/",
+          "pos": "verb",
+          "meaning": "giúp, giúp đỡ",
+          "example": "Can you help me carry these boxes?",
+          "exampleVi": "Bạn giúp tôi mang mấy cái thùng này được không?"
+        },
+        {
+          "id": "a1-general-need",
+          "word": "need",
+          "ipa": "/niːd/",
+          "pos": "verb",
+          "meaning": "cần",
+          "example": "We need more chairs for the meeting room.",
+          "exampleVi": "Chúng ta cần thêm ghế cho phòng họp."
+        },
+        {
+          "id": "a1-general-wait",
+          "word": "wait",
+          "ipa": "/weɪt/",
+          "pos": "verb",
+          "meaning": "đợi, chờ",
+          "example": "Please wait here for a few minutes.",
+          "exampleVi": "Vui lòng đợi ở đây vài phút."
+        },
+        {
+          "id": "a1-general-remember",
+          "word": "remember",
+          "ipa": "/rɪˈmembər/",
+          "pos": "verb",
+          "meaning": "nhớ (làm việc gì); nhớ lại",
+          "example": "Please remember to lock the door when you leave.",
+          "exampleVi": "Nhớ khóa cửa khi ra về nhé."
+        },
+        {
+          "id": "a1-general-forget",
+          "word": "forget",
+          "ipa": "/fərˈɡet/",
+          "pos": "verb",
+          "meaning": "quên",
+          "example": "Don't forget to bring an umbrella tomorrow.",
+          "exampleVi": "Ngày mai đừng quên mang theo ô nhé."
+        },
+        {
+          "id": "a1-general-improve",
+          "word": "improve",
+          "ipa": "/ɪmˈpruːv/",
+          "pos": "verb",
+          "meaning": "cải thiện, nâng cao",
+          "example": "I want to improve my English this year.",
+          "exampleVi": "Năm nay tôi muốn cải thiện tiếng Anh của mình."
+        },
+        {
+          "id": "a1-general-prepare",
+          "word": "prepare",
+          "ipa": "/prɪˈper/",
+          "pos": "verb",
+          "meaning": "chuẩn bị",
+          "example": "We need to prepare the room for the guests.",
+          "exampleVi": "Chúng ta cần chuẩn bị phòng để đón khách."
+        },
+        {
+          "id": "a1-general-check",
+          "word": "check",
+          "ipa": "/tʃek/",
+          "pos": "verb",
+          "meaning": "kiểm tra",
+          "example": "Please check your email for the new schedule.",
+          "exampleVi": "Vui lòng kiểm tra email để xem lịch làm việc mới."
+        }
+      ]
     }
   ]
 }
