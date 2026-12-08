@@ -1,0 +1,93 @@
+import { todayKey, nowStamp } from './dates.js';
+import { applyAnswer } from './srs.js';
+
+export const KEY = 'tuvung.v1';
+
+const CORRUPT_NOTICE = 'Dữ liệu tiến độ bị lỗi nên đã được cất riêng; app bắt đầu lại từ đầu.';
+
+const defaultShared = () => ({ newPerDay: 10, updatedAt: null });
+const defaultLocal = () => ({
+  theme: 'auto', voice: 'en-US', rate: 0.9, autoSpeak: false,
+  syncUrl: null, lastSyncAt: null, lastExportAt: null,
+});
+
+function newDeviceId() {
+  const bytes = new Uint8Array(3);
+  globalThis.crypto.getRandomValues(bytes);
+  return 'd-' + Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+export function createEmptyProgress(deviceId = newDeviceId()) {
+  return {
+    schema: 1, deviceId, resetAt: null, words: {}, days: {},
+    shared: defaultShared(), local: defaultLocal(),
+  };
+}
+
+function fillDefaults(p) {
+  if (typeof p.deviceId !== 'string' || !p.deviceId) p.deviceId = newDeviceId();
+  if (!isPlainObject(p.words)) p.words = {};
+  if (!isPlainObject(p.days)) p.days = {};
+  p.shared = { ...defaultShared(), ...(isPlainObject(p.shared) ? p.shared : {}) };
+  p.local = { ...defaultLocal(), ...(isPlainObject(p.local) ? p.local : {}) };
+  if (p.resetAt === undefined) p.resetAt = null;
+  if (p.schema === undefined) p.schema = 1;
+  return p;
+}
+
+export function loadProgress(store = globalThis.localStorage) {
+  let raw;
+  try {
+    raw = store.getItem(KEY);
+  } catch {
+    return { progress: createEmptyProgress(), notice: CORRUPT_NOTICE };
+  }
+  if (raw === null || raw === undefined) return { progress: createEmptyProgress(), notice: null };
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    parsed = undefined;
+  }
+  if (!isPlainObject(parsed)) {
+    try {
+      store.setItem(`${KEY}.corrupt-${Date.now()}`, raw);
+    } catch { /* backup is best effort */ }
+    return { progress: createEmptyProgress(), notice: CORRUPT_NOTICE };
+  }
+  return { progress: fillDefaults(parsed), notice: null };
+}
+
+export function saveProgress(progress, store = globalThis.localStorage) {
+  try {
+    store.setItem(KEY, JSON.stringify(progress));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function recordAnswer(progress, wordId, remembered, now = new Date()) {
+  const today = todayKey(now);
+  const isNew = !Object.hasOwn(progress.words, wordId);
+  progress.words[wordId] = applyAnswer(progress.words[wordId], remembered, today, nowStamp(now));
+  const day = (progress.days[today] ??= {});
+  const counts = (day[progress.deviceId] ??= { reviewed: 0, new: 0 });
+  counts[isNew ? 'new' : 'reviewed'] += 1;
+}
+
+export function resetProgress(progress, now = new Date()) {
+  progress.words = {};
+  progress.days = {};
+  progress.resetAt = nowStamp(now);
+}
+
+export function setShared(progress, patch, now = new Date()) {
+  Object.assign(progress.shared, patch, { updatedAt: nowStamp(now) });
+}
+
+export function setLocal(progress, patch) {
+  Object.assign(progress.local, patch);
+}

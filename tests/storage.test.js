@@ -1,0 +1,140 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  KEY, createEmptyProgress, loadProgress, saveProgress,
+  recordAnswer, resetProgress, setShared, setLocal,
+} from '../js/storage.js';
+import { todayKey } from '../js/dates.js';
+
+function fakeStore(initial = {}) {
+  const m = new Map(Object.entries(initial));
+  return {
+    getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => { m.set(k, String(v)); },
+    removeItem: (k) => { m.delete(k); },
+    key: (i) => [...m.keys()][i] ?? null,
+    get length() { return m.size; },
+  };
+}
+const keysOf = (s) => Array.from({ length: s.length }, (_, i) => s.key(i));
+
+test('KEY', () => assert.equal(KEY, 'tuvung.v1'));
+
+test('createEmptyProgress has the default shape', () => {
+  const p = createEmptyProgress('d-abc123');
+  assert.deepEqual(p, {
+    schema: 1, deviceId: 'd-abc123', resetAt: null, words: {}, days: {},
+    shared: { newPerDay: 10, updatedAt: null },
+    local: { theme: 'auto', voice: 'en-US', rate: 0.9, autoSpeak: false, syncUrl: null, lastSyncAt: null, lastExportAt: null },
+  });
+});
+
+test('empty store yields fresh progress without notice', () => {
+  const { progress, notice } = loadProgress(fakeStore());
+  assert.match(progress.deviceId, /^d-[0-9a-f]{6}$/);
+  assert.equal(notice, null);
+  assert.deepEqual(progress.words, {});
+});
+
+test('corrupt JSON is backed up and replaced with notice', () => {
+  const store = fakeStore({ [KEY]: '{hỏng' });
+  const { progress, notice } = loadProgress(store);
+  assert.ok(notice);
+  const backup = keysOf(store).find((k) => k.startsWith('tuvung.v1.corrupt-'));
+  assert.ok(backup);
+  assert.match(backup, /^tuvung\.v1\.corrupt-\d+$/);
+  assert.equal(store.getItem(backup), '{hỏng');
+  assert.deepEqual(progress.words, {});
+  assert.deepEqual(progress.days, {});
+});
+
+test('valid JSON that is not an object is treated as corrupt', () => {
+  for (const raw of ['null', '42', '"x"', '[]']) {
+    const store = fakeStore({ [KEY]: raw });
+    const { progress, notice } = loadProgress(store);
+    assert.ok(notice, raw);
+    assert.equal(store.getItem(`${KEY}.corrupt-${keysOf(store).find((k) => k.includes('corrupt')).split('-').pop()}`), raw);
+    assert.deepEqual(progress.words, {});
+  }
+});
+
+test('getItem throwing yields fresh progress and a notice', () => {
+  const store = { ...fakeStore(), getItem() { throw new Error('denied'); } };
+  const { progress, notice } = loadProgress(store);
+  assert.ok(notice);
+  assert.deepEqual(progress.words, {});
+});
+
+test('missing keys are filled without overwriting existing values', () => {
+  const stored = createEmptyProgress('d-111111');
+  delete stored.local.autoSpeak;
+  delete stored.shared.updatedAt;
+  stored.local.theme = 'dark';
+  stored.shared.newPerDay = 25;
+  delete stored.words;
+  delete stored.days;
+  delete stored.deviceId;
+  const { progress, notice } = loadProgress(fakeStore({ [KEY]: JSON.stringify(stored) }));
+  assert.equal(notice, null);
+  assert.equal(progress.local.autoSpeak, false);
+  assert.equal(progress.local.theme, 'dark');
+  assert.equal(progress.shared.newPerDay, 25);
+  assert.equal(progress.shared.updatedAt, null);
+  assert.deepEqual(progress.words, {});
+  assert.deepEqual(progress.days, {});
+  assert.match(progress.deviceId, /^d-[0-9a-f]{6}$/);
+});
+
+test('save then load round-trips', () => {
+  const store = fakeStore();
+  const p = createEmptyProgress('d-aaaaaa');
+  recordAnswer(p, 'w1', true, new Date(2026, 11, 8, 9, 0));
+  assert.equal(saveProgress(p, store), true);
+  assert.deepEqual(loadProgress(store).progress, p);
+});
+
+test('recordAnswer counts new then reviewed on the same day', () => {
+  const p = createEmptyProgress('d-aaaaaa');
+  const now = new Date(2026, 11, 8, 9, 0);
+  recordAnswer(p, 'w1', true, now);
+  recordAnswer(p, 'w1', false, now);
+  assert.deepEqual(p.days[todayKey(now)]['d-aaaaaa'], { new: 1, reviewed: 1 });
+  assert.ok(p.words.w1);
+});
+
+test('recordAnswer across midnight makes two days; due counts from the later day', () => {
+  const p = createEmptyProgress('d-aaaaaa');
+  recordAnswer(p, 'w1', true, new Date(2026, 11, 8, 23, 59));
+  recordAnswer(p, 'w1', true, new Date(2026, 11, 9, 0, 1));
+  assert.deepEqual(Object.keys(p.days).sort(), ['2026-12-08', '2026-12-09']);
+  assert.equal(p.days['2026-12-09']['d-aaaaaa'].reviewed, 1);
+  // box 2 -> 3 on 2026-12-09, interval 4 days => 2026-12-13 (from the later day, not 12-08)
+  assert.equal(p.words.w1.due, '2026-12-13');
+});
+
+test('saveProgress returns false when setItem throws', () => {
+  const store = { ...fakeStore(), setItem() { throw new Error('quota'); } };
+  assert.equal(saveProgress(createEmptyProgress('d-aaaaaa'), store), false);
+});
+
+test('resetProgress clears words and days but keeps settings and deviceId', () => {
+  const p = createEmptyProgress('d-aaaaaa');
+  setLocal(p, { theme: 'dark' });
+  recordAnswer(p, 'w1', true, new Date(2026, 11, 8, 9, 0));
+  resetProgress(p, new Date(2026, 11, 8, 10, 0));
+  assert.deepEqual(p.words, {});
+  assert.deepEqual(p.days, {});
+  assert.notEqual(p.resetAt, null);
+  assert.equal(p.local.theme, 'dark');
+  assert.equal(p.deviceId, 'd-aaaaaa');
+});
+
+test('setShared updates updatedAt; setLocal patches local only', () => {
+  const p = createEmptyProgress('d-aaaaaa');
+  setShared(p, { newPerDay: 5 }, new Date(2026, 11, 8, 9, 0));
+  assert.equal(p.shared.newPerDay, 5);
+  assert.match(p.shared.updatedAt, /^2026-12-08T09:00:00/);
+  setLocal(p, { rate: 1.2 });
+  assert.equal(p.local.rate, 1.2);
+  assert.equal(p.local.voice, 'en-US');
+});
