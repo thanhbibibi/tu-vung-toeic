@@ -181,6 +181,29 @@ h1, h2, p { margin: 0; }
   color: var(--accent); font-weight: 750; letter-spacing: .08em;
 }
 
+/* Nghe và gõ */
+.listen-prompt { align-items: stretch; gap: 14px; }
+.listen-replay { min-height: 56px; width: 100%; font-size: 1.0625rem; }
+.listen-input {
+  width: 100%; min-height: 52px; padding: 0 14px; border-radius: var(--radius);
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 1.125rem;
+}
+.listen-input:disabled { opacity: .65; }
+.listen-controls { display: flex; flex-direction: column; gap: 10px; }
+.listen-controls[hidden] { display: none; }
+.listen-secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.listen-result { padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; }
+.listen-result.is-correct { border-color: var(--accent); background: var(--accent-soft); }
+.listen-result.is-wrong {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+}
+.listen-verdict { font-weight: 750; font-size: 1.0625rem; }
+.listen-result.is-correct .listen-verdict { color: var(--accent); }
+.listen-result.is-wrong .listen-verdict { color: var(--danger); }
+.listen-typed { color: var(--ink-soft); font-size: .9375rem; overflow-wrap: anywhere; }
+
 /* Nhắc sao lưu */
 .backup-reminder {
   display: flex; align-items: center; justify-content: center; text-align: center;

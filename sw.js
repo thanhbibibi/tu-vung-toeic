@@ -1,6 +1,6 @@
 // Service worker: học offline. Không đụng localStorage; không chặn yêu cầu khác origin.
 // Sau khi sửa bất kỳ file nào của app, chạy `npm run bump` để đổi VERSION.
-const VERSION = '30fde3373078';
+const VERSION = '02d98bb5d4b1';
 const CACHE = 'tuvung-' + VERSION;
 const ASSETS = [
   './',
@@ -18,6 +18,7 @@ const ASSETS = [
   './js/exercises/common.js',
   './js/exercises/flashcard.js',
   './js/exercises/index.js',
+  './js/exercises/listen.js',
   './js/exercises/pick.js',
   './js/exercises/quiz.js',
   './js/merge.js',

@@ -55,12 +55,15 @@ export function render(root, ctx, params = []) {
 
   function showChooser() {
     stop();
+    const canSpeak = !!(ctx.speech && ctx.speech.supported);
     const list = el('ul', 'mode-list');
     list.append(
       modeItem('Lật thẻ', { onClick: () => startRun('flip') }),
       modeItem('Trắc nghiệm', { onClick: showQuizDirections }),
       modeItem('Điền từ', { onClick: () => startRun('cloze') }),
-      modeItem('Nghe và gõ', { disabled: true, note: 'Sắp có' }),
+      canSpeak
+        ? modeItem('Nghe và gõ', { onClick: () => startRun('listen') })
+        : modeItem('Nghe và gõ', { disabled: true, note: 'Máy không hỗ trợ đọc' }),
     );
     screen.replaceChildren(
       headerNode(),
