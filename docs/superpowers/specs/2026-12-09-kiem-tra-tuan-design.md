@@ -28,7 +28,8 @@ Sau khoảng một tuần, người học muốn làm lại các từ đã học
 - Cách tính `since`:
   1. Nếu đang có một lần kiểm tra dở thì dùng `since` đã cố định lúc bắt đầu lần đó.
   2. Nếu không, dùng ngày hoàn tất lần kiểm tra trước (`lastDoneDay`).
-  3. Chưa kiểm tra lần nào thì lấy hôm nay lùi 6 ngày, tức 7 ngày tính cả hôm nay.
+  3. Chưa kiểm tra lần nào thì lấy `firstDay` sớm nhất trong các từ đã học, tức là lấy mọi từ đã học. Chưa học từ nào thì dùng hôm nay.
+- Mốc của lần đầu trùng với mốc tham chiếu tính đến hạn ở mục 4.5, nên từ làm nút sáng lên luôn có trong bài. (Sửa sau review ngày 09/12: bản trước lấy 7 ngày tính cả hôm nay, làm sót các từ học ngày đầu tiên.)
 - Dùng "lớn hơn hoặc bằng" để không sót từ học vào chính ngày kiểm tra trước. Đổi lại, vài từ học trước giờ kiểm tra trong ngày đó có thể bị hỏi lại; chấp nhận được.
 - Bản ghi nào thiếu `firstDay` thì bỏ qua.
 - Thứ tự từ trong bài được xáo ngẫu nhiên.
@@ -68,7 +69,7 @@ weekCheck: { lastDoneDay: null | 'YYYY-MM-DD', since: null | 'YYYY-MM-DD', answe
 ### 4.6 Màn hình `#/check`
 - **Không có từ nào để hỏi:**
   - tiêu đề "Chưa có từ để kiểm tra";
-  - lần đầu, câu "Các từ bạn học trong 7 ngày gần nhất sẽ có ở đây.";
+  - lần đầu, câu "Các từ bạn đã học sẽ có ở đây.";
   - đã từng kiểm tra, câu "Chưa có từ mới nào kể từ lần kiểm tra ngày DD/MM.";
   - nút "Về trang chủ".
 - **Khi làm bài:** thanh trên có nút ✕ và bộ đếm, giống "Học hôm nay".

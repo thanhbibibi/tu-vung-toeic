@@ -227,6 +227,59 @@ Trong `tests/storage.test.js`:
 - [ ] **Step 3: Chạy `npm run bump` rồi `npm test` (`fail 0`).**
 - [ ] **Step 4: Kiểm tay**
   - Không có dữ liệu: nút thường, dòng phụ "0 từ".
-  - Có từ `firstDay` cách đây 7 ngày và một từ học hôm nay: nút nổi, dòng phụ "Đến lúc kiểm tra rồi · 1 từ". Từ 7 ngày trước nằm ngoài khoảng của lần đầu, nên chỉ đếm 1.
+  - Có từ `firstDay` cách đây 7 ngày và một từ học hôm nay: nút nổi, dòng phụ "Đến lúc kiểm tra rồi · 1 từ". Từ 7 ngày trước nằm ngoài khoảng của lần đầu, nên chỉ đếm 1. *(Task 4 đổi thành "· 2 từ".)*
   - Làm dở 1 câu rồi về trang chủ: dòng phụ đổi thành "Làm tiếp · còn N từ".
 - [ ] **Step 5: Commit** `feat(kiem-tra): nút kiểm tra tuần ở trang chủ`
+
+---
+
+### Task 4: Sửa sau review — lần kiểm tra đầu lấy mọi từ đã học
+
+**Vì sao:** lần đầu lấy 7 ngày tính cả hôm nay, còn đến hạn tính từ `firstDay` sớm nhất cộng 7. Học ngày 01/12 thì nút sáng ngày 08/12, nhưng bài chỉ lấy từ 02/12, nên từ ngày 01/12 không bao giờ được hỏi. Sửa: lần đầu dùng chính `firstDay` sớm nhất làm mốc.
+
+**Files:**
+- Modify: `js/weekcheck.js`, `js/screens/check.js`
+- Test: `tests/weekcheck.test.js`
+
+**Interfaces:**
+- Thêm và export `earliestFirstDay(progress) → 'YYYY-MM-DD' | null`: `firstDay` nhỏ nhất trong `progress.words`, bỏ qua bản ghi không phải object hoặc `firstDay` không phải chuỗi khác rỗng. Không có thì `null`.
+- `checkSince(progress, today)`: đổi thứ tự ưu tiên thành `since` ?? `lastDoneDay` ?? `earliestFirstDay(progress)` ?? `today`.
+- `isCheckDue`: thay vòng lặp tìm mốc hiện có bằng `wc.lastDoneDay ?? earliestFirstDay(progress)`. Kết quả không đổi.
+- Các hàm khác giữ nguyên chữ ký.
+
+- [ ] **Step 1: Sửa test trong `tests/weekcheck.test.js`**
+  - Thêm `earliestFirstDay` vào import.
+  - Thay test `'checkSince: chưa kiểm tra lần nào thì là 7 ngày tính cả hôm nay'` bằng:
+
+```js
+test('checkSince: chưa kiểm tra lần nào thì là firstDay sớm nhất, chưa học gì thì là hôm nay', () => {
+  const p = createEmptyProgress('d-test');
+  assert.equal(earliestFirstDay(p), null);
+  assert.equal(checkSince(p, '2026-12-20'), '2026-12-20');
+  p.words = { a: rec('2026-12-10'), b: rec('2026-12-03'), e: { ...rec('x'), firstDay: undefined } };
+  assert.equal(earliestFirstDay(p), '2026-12-03');
+  assert.equal(checkSince(p, '2026-12-20'), '2026-12-03');
+});
+```
+
+  - Trong test `'checkWordIds lọc theo firstDay >= since, ...'`, thêm dòng `p.local.weekCheck.lastDoneDay = '2026-12-14';` ngay sau dòng gán `p.words`. Hai `assert` của test giữ nguyên (`['b', 'c']` rồi `['c']`).
+  - Thêm test mới:
+
+```js
+test('lần đầu: từ làm nút sáng lên cũng có trong bài', () => {
+  const p = createEmptyProgress('d-test');
+  p.words = { a: rec('2026-12-01'), b: rec('2026-12-03') };
+  assert.equal(isCheckDue(p, ['a', 'b'], '2026-12-08'), true);
+  assert.deepEqual(checkWordIds(p, ['a', 'b'], '2026-12-08'), ['a', 'b']);
+});
+```
+
+  - Các test khác giữ nguyên, kể cả test `recordCheck sai` (vẫn mong `since` là `'2026-12-14'`).
+- [ ] **Step 2: Chạy `npm test`** — phải thấy fail ở 2 test vừa thay/thêm (`earliestFirstDay` chưa có).
+- [ ] **Step 3: Sửa `js/weekcheck.js`** theo phần Interfaces.
+- [ ] **Step 4: Sửa câu báo lần đầu trong `js/screens/check.js`**: `'Các từ bạn học trong 7 ngày gần nhất sẽ có ở đây.'` → `'Các từ bạn đã học sẽ có ở đây.'`
+- [ ] **Step 5: Chạy `npm run bump` rồi `npm test` (`fail 0`).**
+- [ ] **Step 6: Kiểm tay**
+  - Chưa học từ nào, mở `#/check`: thấy "Các từ bạn đã học sẽ có ở đây."
+  - Một từ `firstDay` cách đây 7 ngày và một từ học hôm nay, chưa kiểm tra lần nào: trang chủ hiện "Đến lúc kiểm tra rồi · 2 từ"; mở `#/check` thì bộ đếm là `1 / 2`.
+- [ ] **Step 7: Commit** `fix(kiem-tra): lần kiểm tra đầu lấy mọi từ đã học`
