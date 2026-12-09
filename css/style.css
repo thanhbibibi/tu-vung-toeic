@@ -171,6 +171,16 @@ h1, h2, p { margin: 0; }
 .reveal-ipa { color: var(--ink-soft); font-size: .9375rem; }
 .reveal-meaning { color: var(--ink); font-weight: 500; }
 
+/* Điền từ */
+.cloze-prompt { align-items: stretch; text-align: left; }
+.cloze-sentence-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.cloze-sentence { font-size: 1.125rem; line-height: 1.55; font-weight: 550; flex: 1; }
+.cloze-sentence strong { background: linear-gradient(transparent 60%, var(--mark) 60%); font-weight: 750; }
+.cloze-blank {
+  display: inline-block; min-width: 4ch; padding: 0 4px;
+  color: var(--accent); font-weight: 750; letter-spacing: .08em;
+}
+
 /* Nhắc sao lưu */
 .backup-reminder {
   display: flex; align-items: center; justify-content: center; text-align: center;

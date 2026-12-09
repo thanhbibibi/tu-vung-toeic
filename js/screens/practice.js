@@ -59,7 +59,7 @@ export function render(root, ctx, params = []) {
     list.append(
       modeItem('Lật thẻ', { onClick: () => startRun('flip') }),
       modeItem('Trắc nghiệm', { onClick: showQuizDirections }),
-      modeItem('Điền từ', { disabled: true, note: 'Sắp có' }),
+      modeItem('Điền từ', { onClick: () => startRun('cloze') }),
       modeItem('Nghe và gõ', { disabled: true, note: 'Sắp có' }),
     );
     screen.replaceChildren(
