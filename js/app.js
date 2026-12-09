@@ -7,6 +7,7 @@ import * as home from './screens/home.js';
 import * as study from './screens/study.js';
 import * as practice from './screens/practice.js';
 import * as settings from './screens/settings.js';
+import * as check from './screens/check.js';
 import { registerServiceWorker } from './pwa.js';
 
 // Bảng route: các giai đoạn sau chỉ cần thêm một dòng mỗi route.
@@ -16,6 +17,7 @@ const routes = {
   study,
   practice,
   settings,
+  check,
 };
 
 const root = document.getElementById('app');
