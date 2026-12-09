@@ -3,16 +3,11 @@ import { newWordIds } from '../data.js';
 import { buildQueue, newRemainingToday } from '../srs.js';
 import { recordAnswer } from '../storage.js';
 import { todayKey } from '../dates.js';
-import { mountFlashcard } from '../exercises/flashcard.js';
+import { el } from '../exercises/common.js';
+import { exerciseFor } from '../exercises/pick.js';
+import { mountExercise } from '../exercises/index.js';
 
 const MORE_COUNT = 5;
-
-function el(tag, cls, text) {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text != null) n.textContent = text;
-  return n;
-}
 
 function homeButton(ctx, label = 'Về trang chủ') {
   const b = el('button', 'btn btn-primary', label);
@@ -55,6 +50,7 @@ export function render(root, ctx, params = []) {
   }
 
   const session = new Session(ids);
+  const shown = new Set();
   let reviewed = 0;
   let newCount = 0;
   let stopKeys = null;
@@ -83,17 +79,25 @@ export function render(root, ctx, params = []) {
     const id = session.current();
     if (id === null) { showEnd(); return; }
     counter.textContent = `${session.position} / ${session.total}`;
+    const canListen = !!(ctx.speech && ctx.speech.supported)
+      && (!progress.local || progress.local.listenInStudy !== false);
+    const kind = shown.has(id) ? 'flip' : exerciseFor(progress.words[id], { canListen });
+    shown.add(id);
     const word = deck.byId.get(id);
-    stopKeys = mountFlashcard(host, word, {
+    const autoSpeak = !!(progress.local && progress.local.autoSpeak);
+    stopKeys = mountExercise(kind, host, word, {
+      deck,
       speech: ctx.speech,
-      autoSpeak: !!(progress.local && progress.local.autoSpeak),
-      onRate(remembered) {
-        const res = session.answer(remembered);
+      autoSpeak,
+      onAnswer(correct) {
+        const res = session.answer(correct);
         if (res && res.first) {
-          recordAnswer(progress, res.id, remembered);
+          recordAnswer(progress, res.id, correct);
           ctx.save();
           if (freshSet.has(res.id)) newCount++; else reviewed++;
         }
+      },
+      onNext() {
         showCard();
       },
     });
