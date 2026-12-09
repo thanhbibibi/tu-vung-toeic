@@ -1,25 +1,8 @@
 import { Session } from '../session.js';
 import { setLabel } from '../data.js';
-import { mountFlashcard } from '../exercises/flashcard.js';
-
-function el(tag, cls, text) {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text != null) n.textContent = text;
-  return n;
-}
-
-// Fisher–Yates
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-const COMING = ['Trắc nghiệm', 'Điền từ', 'Nghe và gõ'];
+import { shuffle } from '../exercises/pick.js';
+import { el } from '../exercises/common.js';
+import { mountExercise } from '../exercises/index.js';
 
 export function render(root, ctx, params = []) {
   const set = ctx.deck.sets.find((s) => s.id === params[0]);
@@ -31,33 +14,62 @@ export function render(root, ctx, params = []) {
 
   function stop() { if (stopKeys) { stopKeys(); stopKeys = null; } }
 
-  function showChooser() {
-    stop();
+  function headerNode() {
     const top = el('header', 'topbar');
     const back = el('a', 'btn btn-ghost btn-icon', '✕');
     back.href = '#/';
     back.setAttribute('aria-label', 'Về trang chủ');
     top.append(back, el('h1', 'practice-title', setLabel(set)));
-    const list = el('ul', 'mode-list');
-    const li = el('li');
-    const flip = el('button', 'btn mode-item', 'Lật thẻ');
-    flip.type = 'button';
-    flip.addEventListener('click', startFlashcards);
-    li.append(flip);
-    list.append(li);
-    for (const name of COMING) {
-      const item = el('li');
-      const b = el('button', 'btn mode-item');
-      b.type = 'button';
-      b.disabled = true;
-      b.append(el('span', null, name), el('span', 'mode-note', 'Sắp có'));
-      item.append(b);
-      list.append(item);
-    }
-    screen.replaceChildren(top, el('p', 'practice-hint', 'Chọn dạng bài. Luyện tập không ảnh hưởng đến tiến độ học.'), list);
+    return top;
   }
 
-  function startFlashcards() {
+  function modeItem(label, { onClick, disabled = false, note = null } = {}) {
+    const item = el('li');
+    const b = el('button', 'btn mode-item');
+    b.type = 'button';
+    b.disabled = disabled;
+    if (note) {
+      b.append(el('span', null, label), el('span', 'mode-note', note));
+    } else {
+      b.textContent = label;
+    }
+    if (onClick) b.addEventListener('click', onClick);
+    item.append(b);
+    return item;
+  }
+
+  function showQuizDirections() {
+    stop();
+    const list = el('ul', 'mode-list');
+    list.append(
+      modeItem('Anh → Việt', { onClick: () => startRun('quiz-en') }),
+      modeItem('Việt → Anh', { onClick: () => startRun('quiz-vi') }),
+      modeItem('‹ Quay lại', { onClick: showChooser }),
+    );
+    screen.replaceChildren(
+      headerNode(),
+      el('p', 'practice-hint', 'Chọn dạng bài. Luyện tập không ảnh hưởng đến tiến độ học.'),
+      list,
+    );
+  }
+
+  function showChooser() {
+    stop();
+    const list = el('ul', 'mode-list');
+    list.append(
+      modeItem('Lật thẻ', { onClick: () => startRun('flip') }),
+      modeItem('Trắc nghiệm', { onClick: showQuizDirections }),
+      modeItem('Điền từ', { disabled: true, note: 'Sắp có' }),
+      modeItem('Nghe và gõ', { disabled: true, note: 'Sắp có' }),
+    );
+    screen.replaceChildren(
+      headerNode(),
+      el('p', 'practice-hint', 'Chọn dạng bài. Luyện tập không ảnh hưởng đến tiến độ học.'),
+      list,
+    );
+  }
+
+  function startRun(kind) {
     const session = new Session(shuffle(set.words.map((w) => w.id)));
     const top = el('header', 'topbar');
     const close = el('a', 'btn btn-ghost btn-icon', '✕');
@@ -72,11 +84,16 @@ export function render(root, ctx, params = []) {
     function showEnd() {
       stop();
       top.hidden = true;
+      const { forgot } = session.summary();
+      const total = session.total;
       const box = el('div', 'study-end card');
-      box.append(el('h2', null, 'Xong bộ này 🎉'));
+      box.append(
+        el('h2', null, 'Xong bộ này 🎉'),
+        el('p', 'study-summary', `Đúng ngay lần đầu: ${total - forgot}/${total}`),
+      );
       const again = el('button', 'btn', 'Luyện lại');
       again.type = 'button';
-      again.addEventListener('click', startFlashcards);
+      again.addEventListener('click', () => startRun(kind));
       const home = el('button', 'btn btn-primary', 'Về trang chủ');
       home.type = 'button';
       home.addEventListener('click', () => ctx.navigate('#/'));
@@ -88,11 +105,14 @@ export function render(root, ctx, params = []) {
       const id = session.current();
       if (id === null) { showEnd(); return; }
       counter.textContent = `${session.position} / ${session.total}`;
-      stopKeys = mountFlashcard(host, ctx.deck.byId.get(id), {
+      stopKeys = mountExercise(kind, host, ctx.deck.byId.get(id), {
+        deck: ctx.deck,
         speech: ctx.speech,
         autoSpeak: !!ctx.progress.local.autoSpeak,
-        onRate(remembered) {
-          session.answer(remembered); // chỉ trong phiên, không ghi tiến độ
+        onAnswer(correct) {
+          session.answer(correct); // chỉ trong phiên, không ghi tiến độ
+        },
+        onNext() {
           showCard();
         },
       });

@@ -1,23 +1,6 @@
 import { POS_VI } from '../data.js';
 import { blankSentence } from './pick.js';
-
-function el(tag, cls, text) {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text != null) n.textContent = text;
-  return n;
-}
-
-function speakerBtn(label, text, speech) {
-  const b = el('button', 'btn btn-ghost btn-icon speak-btn', '🔊');
-  b.type = 'button';
-  b.setAttribute('aria-label', label);
-  b.addEventListener('click', (e) => {
-    e.stopPropagation();
-    speech.speak(text);
-  });
-  return b;
-}
+import { el, speakerBtn } from './common.js';
 
 // Tách câu quanh từ khóa (không phân biệt hoa thường, nguyên từ) và in đậm bằng <strong>.
 function exampleNode(sentence, word) {
