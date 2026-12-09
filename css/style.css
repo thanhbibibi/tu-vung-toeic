@@ -205,6 +205,13 @@ h1, h2, p { margin: 0; }
 .listen-typed { color: var(--ink-soft); font-size: .9375rem; overflow-wrap: anywhere; }
 
 /* Kiểm tra tuần */
+.btn-check {
+  width: 100%; min-height: 56px; padding: 10px 18px;
+  flex-direction: column; gap: 2px; font-size: 1.0625rem;
+}
+.check-sub { font-size: .8125rem; font-weight: 500; color: var(--ink-soft); }
+.btn-check-due { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.btn-check-due .check-sub { color: var(--accent); font-weight: 600; }
 .check-forgot { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .check-forgot-item {
   padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;

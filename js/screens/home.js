@@ -2,6 +2,7 @@ import { setLabel, newWordIds } from '../data.js';
 import { computeStats } from '../srs.js';
 import { todayKey } from '../dates.js';
 import { needsBackupReminder } from '../transfer.js';
+import { weekCheckState, checkWordIds, isCheckDue } from '../weekcheck.js';
 
 function el(tag, cls, text) {
   const n = document.createElement(tag);
@@ -18,7 +19,8 @@ function stat(num, label, extra) {
 
 export function render(root, ctx) {
   const { deck, progress } = ctx;
-  const st = computeStats(deck.wordIds, progress, todayKey(), newWordIds(deck, progress.shared.startLevel));
+  const today = todayKey();
+  const st = computeStats(deck.wordIds, progress, today, newWordIds(deck, progress.shared.startLevel));
 
   const screen = el('div', 'screen');
 
@@ -40,6 +42,20 @@ export function render(root, ctx) {
 
   const go = el('a', 'btn btn-primary', '▶  Học hôm nay');
   go.href = '#/study';
+
+  const checkCount = checkWordIds(progress, deck.wordIds, today).length;
+  const inProgress = weekCheckState(progress).since !== null && checkCount > 0;
+  const due = !inProgress && isCheckDue(progress, deck.wordIds, today);
+  const checkBtn = el('a', 'btn btn-check' + (inProgress || due ? ' btn-check-due' : ''));
+  checkBtn.href = '#/check';
+  let checkSub;
+  if (inProgress) checkSub = `Làm tiếp · còn ${checkCount} từ`;
+  else if (due) checkSub = `Đến lúc kiểm tra rồi · ${checkCount} từ`;
+  else checkSub = `${checkCount} từ`;
+  checkBtn.append(
+    el('span', null, '📝  Kiểm tra tuần'),
+    el('span', 'check-sub', checkSub),
+  );
 
   const title = el('h2', 'section-title', 'Luyện tập');
   const list = el('ul', 'set-list');
@@ -66,8 +82,8 @@ export function render(root, ctx) {
     list.append(li);
   }
 
-  screen.append(top, stats, go);
-  if (needsBackupReminder(progress, todayKey())) {
+  screen.append(top, stats, go, checkBtn);
+  if (needsBackupReminder(progress, today)) {
     const rem = el('a', 'backup-reminder', 'Đã hơn 7 ngày chưa sao lưu tiến độ. Chạm để xuất file.');
     rem.href = '#/settings';
     screen.append(rem);
