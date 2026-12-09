@@ -4,6 +4,7 @@ import { createEmptyProgress } from '../js/storage.js';
 import {
   defaultWeekCheck,
   weekCheckState,
+  earliestFirstDay,
   checkSince,
   checkWordIds,
   checkResult,
@@ -26,9 +27,13 @@ test('defaultWeekCheck returns fresh default object', () => {
   assert.deepEqual(defaultWeekCheck(), { lastDoneDay: null, since: null, answered: [] });
 });
 
-test('checkSince: chưa kiểm tra lần nào thì là 7 ngày tính cả hôm nay', () => {
+test('checkSince: chưa kiểm tra lần nào thì là firstDay sớm nhất, chưa học gì thì là hôm nay', () => {
   const p = createEmptyProgress('d-test');
-  assert.equal(checkSince(p, '2026-12-20'), '2026-12-14');
+  assert.equal(earliestFirstDay(p), null);
+  assert.equal(checkSince(p, '2026-12-20'), '2026-12-20');
+  p.words = { a: rec('2026-12-10'), b: rec('2026-12-03'), e: { ...rec('x'), firstDay: undefined } };
+  assert.equal(earliestFirstDay(p), '2026-12-03');
+  assert.equal(checkSince(p, '2026-12-20'), '2026-12-03');
 });
 
 test('checkSince: dùng lastDoneDay, và since đang có thì ưu tiên since', () => {
@@ -42,9 +47,17 @@ test('checkSince: dùng lastDoneDay, và since đang có thì ưu tiên since', 
 test('checkWordIds lọc theo firstDay >= since, bỏ từ chưa học, thiếu firstDay, đã trả lời', () => {
   const p = createEmptyProgress('d-test');
   p.words = { a: rec('2026-12-13'), b: rec('2026-12-14'), c: rec('2026-12-20'), e: { ...rec('x'), firstDay: undefined } };
+  p.local.weekCheck.lastDoneDay = '2026-12-14';
   assert.deepEqual(checkWordIds(p, ['a', 'b', 'c', 'd', 'e'], '2026-12-20'), ['b', 'c']);
   p.local.weekCheck.answered = [{ id: 'b', ok: true }];
   assert.deepEqual(checkWordIds(p, ['a', 'b', 'c', 'd', 'e'], '2026-12-20'), ['c']);
+});
+
+test('lần đầu: từ làm nút sáng lên cũng có trong bài', () => {
+  const p = createEmptyProgress('d-test');
+  p.words = { a: rec('2026-12-01'), b: rec('2026-12-03') };
+  assert.equal(isCheckDue(p, ['a', 'b'], '2026-12-08'), true);
+  assert.deepEqual(checkWordIds(p, ['a', 'b'], '2026-12-08'), ['a', 'b']);
 });
 
 test('recordCheck sai: về hộp 1, hạn ngày mai, ghi answered và cố định since', () => {

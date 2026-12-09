@@ -82,7 +82,7 @@ export function render(root, ctx) {
     const wc = weekCheckState(progress);
     const msg = wc.lastDoneDay
       ? `Chưa có từ mới nào kể từ lần kiểm tra ngày ${formatDayMonth(wc.lastDoneDay)}.`
-      : 'Các từ bạn học trong 7 ngày gần nhất sẽ có ở đây.';
+      : 'Các từ bạn đã học sẽ có ở đây.';
     const box = el('div', 'study-end card');
     box.append(
       el('h2', null, 'Chưa có từ để kiểm tra'),

@@ -22,9 +22,20 @@ export function weekCheckState(progress) {
   return progress.local.weekCheck;
 }
 
+export function earliestFirstDay(progress) {
+  const words = isPlainObject(progress.words) ? progress.words : {};
+  let min = null;
+  for (const rec of Object.values(words)) {
+    if (isPlainObject(rec) && typeof rec.firstDay === 'string' && rec.firstDay) {
+      if (min === null || rec.firstDay < min) min = rec.firstDay;
+    }
+  }
+  return min;
+}
+
 export function checkSince(progress, today) {
   const wc = weekCheckState(progress);
-  return wc.since ?? wc.lastDoneDay ?? addDays(today, -6);
+  return wc.since ?? wc.lastDoneDay ?? earliestFirstDay(progress) ?? today;
 }
 
 export function checkWordIds(progress, wordIds, today) {
@@ -74,15 +85,7 @@ export function finishCheck(progress, today) {
 
 export function isCheckDue(progress, wordIds, today) {
   const wc = weekCheckState(progress);
-  let ref = wc.lastDoneDay;
-  if (!ref) {
-    const words = isPlainObject(progress.words) ? progress.words : {};
-    for (const rec of Object.values(words)) {
-      if (isPlainObject(rec) && typeof rec.firstDay === 'string' && rec.firstDay) {
-        if (ref === null || rec.firstDay < ref) ref = rec.firstDay;
-      }
-    }
-  }
+  const ref = wc.lastDoneDay ?? earliestFirstDay(progress);
   if (!ref) return false;
   return today >= addDays(ref, 7) && checkWordIds(progress, wordIds, today).length > 0;
 }
