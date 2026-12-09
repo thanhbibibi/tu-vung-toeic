@@ -29,6 +29,7 @@ test('createEmptyProgress has the default shape', () => {
     local: {
       theme: 'auto', voice: 'en-US', rate: 0.9, autoSpeak: false, listenInStudy: true,
       syncUrl: null, lastSyncAt: null, lastExportAt: null,
+      weekCheck: { lastDoneDay: null, since: null, answered: [] },
     },
   });
 });
@@ -205,4 +206,23 @@ test('saved progress without listenInStudy fills local.listenInStudy as true', (
   const { progress } = loadProgress(store);
   assert.equal(progress.local.listenInStudy, true);
   assert.equal(progress.local.theme, 'dark');
+});
+
+test('saved progress without weekCheck fills default weekCheck and keeps theme', () => {
+  const store = fakeStore({ [KEY]: JSON.stringify({
+    schema: 1, deviceId: 'd-old', resetAt: null, words: {}, days: {},
+    shared: { newPerDay: 10, startLevel: 'A1', updatedAt: null },
+    local: { theme: 'dark' },
+  }) });
+  const { progress } = loadProgress(store);
+  assert.deepEqual(progress.local.weekCheck, { lastDoneDay: null, since: null, answered: [] });
+  assert.equal(progress.local.theme, 'dark');
+});
+
+test('resetProgress resets local.weekCheck to default', () => {
+  const p = createEmptyProgress('d-aaaaaa');
+  p.local.weekCheck = { lastDoneDay: '2026-12-01', since: '2026-12-02', answered: [{ id: 'w1', ok: true }] };
+  recordAnswer(p, 'w1', true, new Date(2026, 11, 8, 9, 0));
+  resetProgress(p, new Date(2026, 11, 8, 10, 0));
+  assert.deepEqual(p.local.weekCheck, { lastDoneDay: null, since: null, answered: [] });
 });

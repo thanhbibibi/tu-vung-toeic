@@ -1,6 +1,6 @@
 // Service worker: học offline. Không đụng localStorage; không chặn yêu cầu khác origin.
 // Sau khi sửa bất kỳ file nào của app, chạy `npm run bump` để đổi VERSION.
-const VERSION = 'f1ef6cfaa3db';
+const VERSION = 'ceac4a921b72';
 const CACHE = 'tuvung-' + VERSION;
 const ASSETS = [
   './',
@@ -32,6 +32,7 @@ const ASSETS = [
   './js/srs.js',
   './js/storage.js',
   './js/transfer.js',
+  './js/weekcheck.js',
   './manifest.webmanifest',
 ];
 

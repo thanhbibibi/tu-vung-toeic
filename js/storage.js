@@ -36,6 +36,7 @@ const defaultShared = () => ({ newPerDay: 10, startLevel: 'A1', updatedAt: null 
 const defaultLocal = () => ({
   theme: 'auto', voice: 'en-US', rate: 0.9, autoSpeak: false, listenInStudy: true,
   syncUrl: null, lastSyncAt: null, lastExportAt: null,
+  weekCheck: { lastDoneDay: null, since: null, answered: [] },
 });
 
 function newDeviceId() {
@@ -120,6 +121,7 @@ export function resetProgress(progress, now = new Date()) {
   progress.words = {};
   progress.days = {};
   progress.resetAt = nowStamp(now);
+  progress.local.weekCheck = { lastDoneDay: null, since: null, answered: [] };
 }
 
 export function setShared(progress, patch, now = new Date()) {
