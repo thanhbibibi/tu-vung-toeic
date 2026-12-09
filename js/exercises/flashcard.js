@@ -1,4 +1,5 @@
 import { POS_VI } from '../data.js';
+import { blankSentence } from './pick.js';
 
 function el(tag, cls, text) {
   const n = document.createElement(tag);
@@ -21,17 +22,12 @@ function speakerBtn(label, text, speech) {
 // Tách câu quanh từ khóa (không phân biệt hoa thường, nguyên từ) và in đậm bằng <strong>.
 function exampleNode(sentence, word) {
   const p = el('p', 'card-example');
-  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const m = new RegExp(`(^|[^\\p{L}\\p{N}])(${escaped})(?![\\p{L}\\p{N}])`, 'iu').exec(sentence);
-  if (!m) {
+  const parts = blankSentence(sentence, word);
+  if (!parts) {
     p.textContent = sentence;
     return p;
   }
-  const start = m.index + m[1].length;
-  const end = start + m[2].length;
-  p.append(sentence.slice(0, start));
-  p.append(el('strong', null, sentence.slice(start, end)));
-  p.append(sentence.slice(end));
+  p.append(parts.before, el('strong', null, parts.answer), parts.after);
   return p;
 }
 
