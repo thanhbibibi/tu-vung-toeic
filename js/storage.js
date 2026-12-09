@@ -34,7 +34,7 @@ function hasBackupOf(store, raw) {
 
 const defaultShared = () => ({ newPerDay: 10, startLevel: 'A1', updatedAt: null });
 const defaultLocal = () => ({
-  theme: 'auto', voice: 'en-US', rate: 0.9, autoSpeak: false,
+  theme: 'auto', voice: 'en-US', rate: 0.9, autoSpeak: false, listenInStudy: true,
   syncUrl: null, lastSyncAt: null, lastExportAt: null,
 });
 

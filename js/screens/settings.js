@@ -171,6 +171,14 @@ export function render(root, ctx) {
   autoLabel.append(el('span', null, 'Tự đọc khi thẻ hiện'), auto);
   sound.append(autoLabel);
   if (ctx.speech.supported) {
+    const listenLabel = el('label', 'switch-row');
+    const listen = el('input');
+    listen.type = 'checkbox';
+    listen.checked = progress.local.listenInStudy !== false;
+    listen.addEventListener('change', () => local({ listenInStudy: listen.checked }));
+    listenLabel.append(el('span', null, 'Dùng nghe và gõ khi ôn'), listen);
+    sound.append(listenLabel);
+
     const test = el('button', 'btn', '🔊  Nghe thử');
     test.type = 'button';
     test.addEventListener('click', () => ctx.speech.speak(SAMPLE));

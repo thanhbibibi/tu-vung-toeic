@@ -22,10 +22,14 @@ test('KEY', () => assert.equal(KEY, 'tuvung.v1'));
 
 test('createEmptyProgress has the default shape', () => {
   const p = createEmptyProgress('d-abc123');
+  assert.equal(createEmptyProgress().local.listenInStudy, true);
   assert.deepEqual(p, {
     schema: 1, deviceId: 'd-abc123', resetAt: null, words: {}, days: {},
     shared: { newPerDay: 10, startLevel: 'A1', updatedAt: null },
-    local: { theme: 'auto', voice: 'en-US', rate: 0.9, autoSpeak: false, syncUrl: null, lastSyncAt: null, lastExportAt: null },
+    local: {
+      theme: 'auto', voice: 'en-US', rate: 0.9, autoSpeak: false, listenInStudy: true,
+      syncUrl: null, lastSyncAt: null, lastExportAt: null,
+    },
   });
 });
 
@@ -190,4 +194,15 @@ test('saved progress without startLevel loads with A1', () => {
   const { progress } = loadProgress(store);
   assert.equal(progress.shared.startLevel, 'A1');
   assert.equal(progress.shared.newPerDay, 12);
+});
+
+test('saved progress without listenInStudy fills local.listenInStudy as true', () => {
+  const store = fakeStore({ [KEY]: JSON.stringify({
+    schema: 1, deviceId: 'd-old', resetAt: null, words: {}, days: {},
+    shared: { newPerDay: 10, startLevel: 'A1', updatedAt: null },
+    local: { theme: 'dark' },
+  }) });
+  const { progress } = loadProgress(store);
+  assert.equal(progress.local.listenInStudy, true);
+  assert.equal(progress.local.theme, 'dark');
 });
